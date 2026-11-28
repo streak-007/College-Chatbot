@@ -1,0 +1,70 @@
+# API Contract (`docs/api.md`)
+
+All responses include security headers (`Content-Security-Policy`, `X-Content-Type-Options`, `Referrer-Policy`, `Permissions-Policy`, `X-Frame-Options`).
+
+## `GET /api/health`
+Returns service status without secrets or config values.
+
+**Response `200`:**
+```json
+{"status": "ok", "version": "dev", "db": "off", "llm": "off"}
+```
+
+## `GET /api/suggestions`
+Returns category chips, `>= 6` starter questions, UI notices, and verified office contacts from `data/facts.json`.
+
+**Response `200`:**
+```json
+{
+  "categories": ["about", "admission", "..."],
+  "questions": ["What are the college visiting hours?", "..."],
+  "disclaimer": "...",
+  "privacy_notice": "...",
+  "contacts": {"phone": "0836-2002117", "email": "contactus@jcethbl.edu.in", "hours": "..."}
+}
+```
+
+## `POST /api/chat`
+Answers a question from the approved KB. Requires `Content-Type: application/json` (else `415`), body `<= 2048` bytes (else `413`), `question` string 1–300 chars after NFKC/control-char cleanup (else `400`). Rate-limited per salted HMAC-SHA256 IP hash (`429` + `Retry-After`).
+
+**Request:**
+```json
+{"question": "When is the library open?", "session_id": "optional-uuid"}
+```
+
+**Response `200`:**
+```json
+{
+  "request_id": "uuid",
+  "answer": "The Library and Information Center is open Monday to Friday, 8:30 am to 6:00 pm...",
+  "route": "lexical",
+  "confidence": 0.91,
+  "faq_ids": ["library-timings"],
+  "sources": [{"title": "When is the library open?", "url": "https://jcethbl.edu.in/library.php"}],
+  "suggestions": [],
+  "last_verified": "2026-11-27",
+  "degraded": false,
+  "disclaimer": "..."
+}
+```
+
+## `POST /api/feedback`
+Validates thumbs-up/down feedback (`rating` in `{-1, 1}`, optional `comment` `<= 300` chars). Returns `202 Accepted` (Supabase persistence arrives in Stage 4).
+
+**Request:**
+```json
+{"request_id": "550e8400-e29b-41d4-a716-446655440000", "rating": 1, "comment": "Helpful"}
+```
+
+**Response `202`:**
+```json
+{"status": "accepted", "request_id": "550e8400-e29b-41d4-a716-446655440000"}
+```
+
+## Error Contract (`4xx` / `5xx`)
+```json
+{
+  "error": {"code": "invalid_input|payload_too_large|unsupported_media_type|rate_limited|server_error|unavailable", "message": "human-readable"},
+  "request_id": "uuid"
+}
+```
