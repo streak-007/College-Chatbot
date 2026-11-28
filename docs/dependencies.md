@@ -22,3 +22,5 @@
 | `pre-commit` | `4.7.0` | Git hook manager for pre-commit and commit-msg | `MIT` | Standardizes local hook execution |
 | `jsonschema` | `4.26.0` | JSON Schema validation (used for KB/data in Stage 1+) | `MIT` | Draft-2020-12 schema validation is not in stdlib |
 | `types-jsonschema` | `4.26.0.20261006` | Mypy type stubs for `jsonschema` | `Apache-2.0` | Required by `mypy --strict` (`ignore_missing_imports = false`) |
+| `pytest-playwright` | `0.10.0` | Browser E2E testing (`--e2e`) | `Apache-2.0` | Real browser DOM, keyboard, viewport, and screenshot tests |
+| `axe-playwright-python` | `0.1.9` | Automated WCAG 2.2 AA accessibility audit | `MIT` | Runs `axe-core` inside Playwright against local pages |

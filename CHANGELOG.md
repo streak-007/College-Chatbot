@@ -8,6 +8,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Added
+- Stage 3 Flask API, static UI, security controls, and local E2E:
+  - `scripts/build_snapshot.py`, `data/faq_snapshot.json`, `jcetbot/store/snapshot.py`.
+  - `jcetbot/security/validation.py`, `jcetbot/security/ratelimit.py`, ADR `docs/decisions/0006-client-ip-header.md`.
+  - `jcetbot/api/chat.py`, `jcetbot/api/suggestions.py`, `jcetbot/api/feedback.py`, `docs/api.md`, updated `app.py`.
+  - Accessible mobile-first UI (`public/index.html`, `public/css/app.css`, `public/js/app.js`).
+  - Playwright + `axe-core` E2E tests (`tests/e2e/test_chat_ui.py`), 320px/1280px screenshots in `docs/report/screens/`, and `security_coverage` (`>= 95%`) gate in `scripts/verify.py`.
 - Stage 2 core lexical retrieval and evaluation harness:
   - ADR `docs/decisions/0005-scikit-learn-tfidf.md` (Accepted: pure-Python TF-IDF after `scikit-learn` + `numpy` measured 225.29 MB > 150 MB).
   - `jcetbot/core/stopwords.py`, `jcetbot/core/normalize.py`, `jcetbot/core/redact.py`, `jcetbot/core/lexical.py`, `jcetbot/core/router.py`.

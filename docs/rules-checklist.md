@@ -18,7 +18,7 @@
 | R-03.1 | No secrets in repo; `.env` git-ignored | Yes (`scan_secrets.py`, `check_rules.py`) | `.gitignore`, `scripts/scan_secrets.py` | PASS |
 | R-03.2 | Server-side secret keys only; never log headers/bodies | Yes (`check_rules.py`) | `jcetbot/logging_setup.py`, `tests/unit/test_health.py` | PASS |
 | R-03.3 | RLS enabled, no anon policies, Security Advisor | No (Stage 4+) | — | N-A |
-| R-03.4 | Validate all external input | No (Stage 3+) | — | N-A |
+| R-03.4 | Validate all external input | Yes (`validation.py`, `test_validation.py`) | `jcetbot/security/validation.py`, `tests/unit/test_validation.py` | PASS |
 | R-03.5 | Frontend: `textContent`, no inline JS/CSS/CDNs, CSP | Yes (`check_rules.py`) | `public/index.html`, `jcetbot/security/headers.py` | PASS |
 | R-03.6 | Admin endpoints deny-by-default + meta-test | No (Stage 7+) | — | N-A |
 | R-03.7 | PII redaction, HMAC-SHA256 IPs, <= 30d retention | No (Stage 2/4+) | `jcetbot/core/redact.py`, `tests/unit/test_redact.py` | PASS |
@@ -30,7 +30,7 @@
 | R-04.2 | Provenance + cited facts IDs validated | Yes (`validate_kb.py`, Stage 1+) | `scripts/validate_kb.py`, `tests/unit/test_validate_kb.py` | PASS |
 | R-04.3 | Unknown => honest fallback with verified contacts | No (Stage 2+) | `jcetbot/core/router.py`, `tests/unit/test_router.py` | PASS |
 | R-04.4 | Copy contacts/URLs/numbers only from `facts.json` | No (Stage 1+) | `data/facts.json`, `data/faq_seed.json` | PASS |
-| R-04.5 | UI shows disclaimer and no-PII notice | No (Stage 3+) | — | N-A |
+| R-04.5 | UI shows disclaimer and no-PII notice | Yes (`test_chat_ui.py`) | `public/index.html`, `public/js/app.js` | PASS |
 | R-05.1 | Python 3.12, type hints, `mypy --strict`, `ruff` | Yes (`verify.py`) | `pyproject.toml`, `docs/stage-reports/stage-00.md` | PASS |
 | R-05.2 | Functions <= 40 stmts, CC <= 10, files <= 400 lines | Yes (`ruff`, `check_rules.py`) | `pyproject.toml`, `scripts/check_rules.py` | PASS |
 | R-05.3 | JSON logging; no `print`, `pdb`, `breakpoint()` in `jcetbot/` | Yes (`ruff`, `check_rules.py`) | `jcetbot/logging_setup.py`, `scripts/check_rules.py` | PASS |

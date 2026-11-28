@@ -8,3 +8,5 @@ pip-audit==2.10.1
 pre-commit==4.7.0
 jsonschema==4.26.0
 types-jsonschema==4.26.0.20261006
+pytest-playwright==0.10.0
+axe-playwright-python==0.1.9

@@ -149,6 +149,20 @@ def build_steps(
     )
     results.append(
         _run_step(
+            "security_coverage",
+            [
+                py,
+                "-m",
+                "pytest",
+                "--cov=jcetbot/security",
+                "--cov-report=term-missing",
+                "--cov-fail-under=95",
+            ],
+            skip_reason=f"Stage < {_STAGE_E2E} or --fast" if (stage < _STAGE_E2E or fast) else None,
+        )
+    )
+    results.append(
+        _run_step(
             "pytest_e2e",
             [py, "-m", "pytest", "-m", "e2e"],
             skip_reason=(
@@ -176,6 +190,20 @@ def build_steps(
             skip_reason=f"Stage < {_STAGE_EVAL} or --fast"
             if (stage < _STAGE_EVAL or fast)
             else None,
+        )
+    )
+    results.append(
+        _run_step(
+            "security_coverage",
+            [
+                py,
+                "-m",
+                "pytest",
+                "--cov=jcetbot/security",
+                "--cov-report=term-missing",
+                "--cov-fail-under=95",
+            ],
+            skip_reason=f"Stage < {_STAGE_E2E} or --fast" if (stage < _STAGE_E2E or fast) else None,
         )
     )
     results.append(

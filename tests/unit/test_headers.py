@@ -9,6 +9,7 @@ from jcetbot.config import Settings
 from jcetbot.security.headers import SECURITY_HEADERS
 
 
+@pytest.mark.req("NFR-03")
 @pytest.mark.parametrize(
     ("method", "path", "expected_status"),
     [
