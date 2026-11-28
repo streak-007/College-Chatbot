@@ -4,6 +4,11 @@ version = "0.0.0"
 description = "JCET Hubballi AI College FAQ Chatbot"
 readme = "README.md"
 requires-python = ">=3.11"
+dependencies = [
+  "Flask==3.1.3",
+  "google-genai==3.6.1",
+  "httpx==0.29.0",
+]
 
 [tool.ruff]
 line-length = 100
