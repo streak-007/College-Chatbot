@@ -1,0 +1,801 @@
+[
+  {
+    "slug": "about-jcet-overview",
+    "category": "about",
+    "question": "What is JCET Hubballi and when was it established?",
+    "aliases": [
+      "tell me about jcet hubli",
+      "when was jcet hubballi started",
+      "which group and trust runs jcet"
+    ],
+    "keywords": ["jcet", "hubballi", "hubli", "jgi", "2017", "trust", "about"],
+    "answer": "Jain College of Engineering and Technology (JCET), Hubballi is an engineering college of the JGI Group, started in 2017 under the Sri Bhagawan Mahaveer Jain Educational & Cultural Trust.",
+    "facts": ["F-01"],
+    "source_type": "official_website",
+    "source_url": "https://jcethbl.edu.in/",
+    "status": "approved",
+    "last_verified": "2026-11-27"
+  },
+  {
+    "slug": "about-affiliation-approval",
+    "category": "about",
+    "question": "Is JCET Hubballi affiliated to VTU and approved by AICTE?",
+    "aliases": [
+      "is jcet approved by aicte",
+      "which university is jcet hubli affiliated to",
+      "jcet vtu affiliation and recognition"
+    ],
+    "keywords": ["vtu", "belagavi", "aicte", "karnataka", "affiliated", "approved"],
+    "answer": "JCET Hubballi is affiliated to VTU, Belagavi, approved by AICTE, and recognized by the State Government of Karnataka.",
+    "facts": ["F-07"],
+    "source_type": "official_website",
+    "source_url": "https://jcethbl.edu.in/admission.php",
+    "status": "approved",
+    "last_verified": "2026-11-27"
+  },
+  {
+    "slug": "about-vision-mission",
+    "category": "about",
+    "question": "What are the vision and mission of JCET Hubballi?",
+    "aliases": [
+      "college vision and mission",
+      "jcet hubli vision statement",
+      "what is the mission of jcet"
+    ],
+    "keywords": ["vision", "mission", "talent", "education", "innovation"],
+    "answer": "Vision: To be a global partner in education and research through talent transformation in engineering & technology. Mission: value-based technological and managerial education, lifelong learning with ethical, moral and social responsibilities, and innovation, collaboration and leadership.",
+    "facts": ["F-25", "F-26"],
+    "source_type": "official_website",
+    "source_url": "https://jcethbl.edu.in/",
+    "status": "approved",
+    "last_verified": "2026-11-27"
+  },
+  {
+    "slug": "about-social-media",
+    "category": "about",
+    "question": "What are the official social media pages of JCET Hubballi?",
+    "aliases": [
+      "jcet youtube facebook instagram",
+      "official social media links for jcet hubli",
+      "where to follow jcet hubballi online"
+    ],
+    "keywords": ["youtube", "facebook", "instagram", "social", "jcetmedia7198"],
+    "answer": "JCET Hubballi is on YouTube (https://www.youtube.com/@jcetmedia7198), Facebook (https://www.facebook.com/jcethubli/), and Instagram (https://www.instagram.com/jcet_hubballi).",
+    "facts": ["F-41"],
+    "source_type": "official_website",
+    "source_url": "https://jcethbl.edu.in/",
+    "status": "approved",
+    "last_verified": "2026-11-27"
+  },
+  {
+    "slug": "contact-address",
+    "category": "contact",
+    "question": "Where is JCET Hubballi located?",
+    "aliases": [
+      "jcet hubli address and pin code",
+      "how to reach jcet campus in unkal",
+      "college location sai nagar hebballi road"
+    ],
+    "keywords": ["address", "location", "unkal", "hebballi", "580031", "hubballi"],
+    "answer": "Address: Jain College of Engineering and Technology, 404/4/5, Hebballi Road, Sai Nagar, Unkal, Hubballi-580031.",
+    "facts": ["F-02"],
+    "source_type": "official_website",
+    "source_url": "https://jcethbl.edu.in/contact.php",
+    "status": "approved",
+    "last_verified": "2026-11-27"
+  },
+  {
+    "slug": "contact-phone-email",
+    "category": "contact",
+    "question": "How do I contact the JCET Hubballi office?",
+    "aliases": [
+      "college office phone number and email",
+      "jcet hubli contact number",
+      "email id for jcet hubballi inquiries"
+    ],
+    "keywords": ["phone", "email", "contact", "0836-2002117", "contactus"],
+    "answer": "You can contact the JCET Hubballi office by phone at 0836-2002117 or by email at contactus@jcethbl.edu.in.",
+    "facts": ["F-03", "F-04"],
+    "source_type": "official_website",
+    "source_url": "https://jcethbl.edu.in/contact.php",
+    "status": "approved",
+    "last_verified": "2026-11-27"
+  },
+  {
+    "slug": "contact-website",
+    "category": "contact",
+    "question": "What is the official website of JCET Hubballi?",
+    "aliases": [
+      "jcet hubli official website url",
+      "college portal link",
+      "jcethbl website address"
+    ],
+    "keywords": ["website", "url", "portal", "jcethbl"],
+    "answer": "The official website of JCET Hubballi is https://jcethbl.edu.in/",
+    "facts": ["F-05"],
+    "source_type": "official_website",
+    "source_url": "https://jcethbl.edu.in/",
+    "status": "approved",
+    "last_verified": "2026-11-27"
+  },
+  {
+    "slug": "contact-visiting-hours",
+    "category": "contact",
+    "question": "What are the college visiting hours and holidays?",
+    "aliases": [
+      "jcet office timings on weekdays",
+      "is college open on saturdays",
+      "visiting time for jcet hubli"
+    ],
+    "keywords": ["visiting", "hours", "timings", "saturday", "sunday", "9:00", "5:00"],
+    "answer": "Visiting time is Monday to Friday, 9:00 AM to 5:00 PM. The college remains closed on odd Saturdays, Sundays and holidays.",
+    "facts": ["F-06"],
+    "source_type": "official_website",
+    "source_url": "https://jcethbl.edu.in/contact.php",
+    "status": "approved",
+    "last_verified": "2026-11-27"
+  },
+  {
+    "slug": "admission-entrance-codes",
+    "category": "admission",
+    "question": "What are the CET, PGCET, and COMEDK codes for JCET Hubballi?",
+    "aliases": [
+      "kcet code for jcet hubli",
+      "comedk and pgcet college code",
+      "what is e265 e194 b036"
+    ],
+    "keywords": ["cet", "pgcet", "comedk", "e265", "b036", "e194", "code"],
+    "answer": "JCET Hubballi codes: CET code E265, PGCET code B036, and COMEDK code E194.",
+    "facts": ["F-08"],
+    "source_type": "official_website",
+    "source_url": "https://jcethbl.edu.in/",
+    "status": "approved",
+    "last_verified": "2026-11-27"
+  },
+  {
+    "slug": "admission-basis-quota",
+    "category": "admission",
+    "question": "How are admissions done at JCET Hubballi?",
+    "aliases": [
+      "admission criteria cet comedk management quota",
+      "does jcet accept comedk and cet",
+      "how are admission dates notified"
+    ],
+    "keywords": ["admission", "cet", "comedk", "management", "quota", "kea"],
+    "answer": "Admissions are based on CET and COMEDK scores, followed by Management Quota seats. Dates for application forms, admission lists and acceptance are as notified by the university / Department of Higher Education, Government of Karnataka.",
+    "facts": ["F-09"],
+    "source_type": "official_website",
+    "source_url": "https://jcethbl.edu.in/admission.php",
+    "status": "approved",
+    "last_verified": "2026-11-27"
+  },
+  {
+    "slug": "admission-process-steps",
+    "category": "admission",
+    "question": "What is the step-by-step admission process at JCET?",
+    "aliases": [
+      "steps for admission after allotment",
+      "how to report to college after kea payment",
+      "admission procedure at jcet hubli"
+    ],
+    "keywords": ["process", "steps", "admission", "kea", "challan", "report"],
+    "answer": "Admission process: 1. Approach the Admission Coordinator. 2. Document verification. 3. Download the Admission Order Copy. 4. Fill the Admission Form. 5. Make the payment to KEA. 6. Report to the college.",
+    "facts": ["F-10"],
+    "source_type": "official_website",
+    "source_url": "https://jcethbl.edu.in/admission.php",
+    "status": "approved",
+    "last_verified": "2026-11-27"
+  },
+  {
+    "slug": "admission-documents-required",
+    "category": "admission",
+    "question": "What documents are required for admission at JCET?",
+    "aliases": [
+      "docs needed for be admission",
+      "documents checklist for kea reporting",
+      "how many attested copies and photos for admission"
+    ],
+    "keywords": ["documents", "marks", "kea", "transfer", "migration", "aadhaar", "photos"],
+    "answer": "Required documents: KEA Allotment Letter, 10th & PUC/12th Marks Cards, Caste/Income/Study Certificates (if applicable), Transfer Certificate, Migration Certificate (other states/CBSE), 03 passport-size photos, Aadhaar card copy, and fees paid to bank challan. Submit originals plus 3 sets of attested copies.",
+    "facts": ["F-11"],
+    "source_type": "official_website",
+    "source_url": "https://jcethbl.edu.in/admission.php",
+    "status": "approved",
+    "last_verified": "2026-11-27"
+  },
+  {
+    "slug": "admission-intake-seats",
+    "category": "admission",
+    "question": "What is the seat intake for each branch and MBA at JCET?",
+    "aliases": [
+      "cse and aiml seat intake at jcet",
+      "how many seats in ece mech civil mba",
+      "branch wise intake capacity"
+    ],
+    "keywords": ["intake", "seats", "180", "60", "30", "cse", "aiml", "mba"],
+    "answer": "B.E. intake: Civil Engineering 30; Mechanical Engineering 30; Electronics & Communication Engineering 60; Computer Science & Engineering 180; Artificial Intelligence & Machine Learning 60. PG: MBA – Finance & Marketing 30.",
+    "facts": ["F-12"],
+    "source_type": "official_website",
+    "source_url": "https://jcethbl.edu.in/admission.php",
+    "status": "approved",
+    "last_verified": "2026-11-27"
+  },
+  {
+    "slug": "admission-be-eligibility",
+    "category": "admission",
+    "question": "What is the eligibility for B.E. first-year and lateral entry admission?",
+    "aliases": [
+      "12th percentage required for be in jcet",
+      "diploma lateral entry eligibility marks",
+      "pcm subjects requirement for engineering"
+    ],
+    "keywords": ["eligibility", "45%", "40%", "physics", "mathematics", "diploma", "lateral"],
+    "answer": "B.E. eligibility: PUC/XII standard with Physics and Mathematics compulsory plus Chemistry, Bio-Technology, Computer Science, Biology, or Electronics, with at least 45% marks (40% reserved). Lateral Entry: Diploma from an AICTE-approved institution with at least 45% marks (40% reserved).",
+    "facts": ["F-13", "F-14"],
+    "source_type": "official_website",
+    "source_url": "https://jcethbl.edu.in/admission.php",
+    "status": "approved",
+    "last_verified": "2026-11-27"
+  },
+  {
+    "slug": "admission-mba-eligibility",
+    "category": "admission",
+    "question": "What is the eligibility for MBA admission at JCET Hubballi?",
+    "aliases": [
+      "mba degree percentage criteria",
+      "who can apply for mba finance and marketing",
+      "mba eligibility marks"
+    ],
+    "keywords": ["mba", "eligibility", "50%", "bachelor", "degree", "aggregate"],
+    "answer": "MBA (Finance & Marketing) eligibility requires a recognized bachelor's degree of minimum 3 years duration or equivalent, with an aggregate of at least 50% marks taken together in all subjects including languages in all years.",
+    "facts": ["F-15"],
+    "source_type": "official_website",
+    "source_url": "https://jcethbl.edu.in/admission.php",
+    "status": "approved",
+    "last_verified": "2026-11-27"
+  },
+  {
+    "slug": "admission-brochure",
+    "category": "admission",
+    "question": "Where can I download the JCET Hubballi college brochure?",
+    "aliases": [
+      "jcet admission brochure pdf link",
+      "download college prospectus",
+      "brochure on admission page"
+    ],
+    "keywords": ["brochure", "pdf", "admission", "download"],
+    "answer": "A college brochure is linked on the admission page at https://jcethbl.edu.in/admission%5Ccollegebrochure.pdf",
+    "facts": ["F-16"],
+    "source_type": "official_website",
+    "source_url": "https://jcethbl.edu.in/admission.php",
+    "status": "approved",
+    "last_verified": "2026-11-27"
+  },
+  {
+    "slug": "admission-cutoffs-dates",
+    "category": "admission",
+    "question": "What are the admission cut-off ranks and application deadlines?",
+    "aliases": [
+      "cet cutoff rank for cse and aiml",
+      "last date to apply for admission",
+      "comedk cutoff for jcet hubli"
+    ],
+    "keywords": ["cutoff", "cut-off", "rank", "dates", "deadline"],
+    "answer": "Admission cut-offs and dates are not published on the official website (checked 27 Nov 2026). Please contact the college office at 0836-2002117 or contactus@jcethbl.edu.in.",
+    "facts": ["KU-11", "F-03", "F-04"],
+    "source_type": "official_website",
+    "source_url": "https://jcethbl.edu.in/admission.php",
+    "status": "approved",
+    "last_verified": "2026-11-27"
+  },
+  {
+    "slug": "departments-list",
+    "category": "departments",
+    "question": "Which departments and courses does JCET Hubballi offer?",
+    "aliases": [
+      "branches available in jcet hubli",
+      "does jcet have phd or mba",
+      "list of engineering departments at jcet"
+    ],
+    "keywords": ["departments", "courses", "cse", "aiml", "ece", "mechanical", "civil", "mba", "phd"],
+    "answer": "Departments: Basic Science & Humanities; Civil Engineering; Mechanical Engineering (also lists a Ph.D programme); Electronics and Communication Engineering; Computer Science & Engineering; Artificial Intelligence & Machine Learning Engineering; and Master of Business Administration.",
+    "facts": ["F-17"],
+    "source_type": "official_website",
+    "source_url": "https://jcethbl.edu.in/",
+    "status": "approved",
+    "last_verified": "2026-11-27"
+  },
+  {
+    "slug": "departments-principal",
+    "category": "departments",
+    "question": "Who is the Principal of JCET Hubballi?",
+    "aliases": [
+      "name of jcet hubli principal",
+      "who heads jcet hubballi",
+      "principal dr prashanth banakar"
+    ],
+    "keywords": ["principal", "prashanth", "banakar", "senate", "vtu"],
+    "answer": "The Principal of JCET Hubballi is Dr. Prashanth Banakar (Academic Senate Member, VTU, Belagavi).",
+    "facts": ["F-18"],
+    "source_type": "official_website",
+    "source_url": "https://jcethbl.edu.in/",
+    "status": "approved",
+    "last_verified": "2026-11-27"
+  },
+  {
+    "slug": "departments-cse-hod",
+    "category": "departments",
+    "question": "Who is the HoD of Computer Science and Engineering and what does CSE offer?",
+    "aliases": [
+      "cse hod name in jcet",
+      "computer science department faculty and club",
+      "who is dr mahesh kumar patil"
+    ],
+    "keywords": ["cse", "hod", "mahesh", "patil", "21", "developers", "club"],
+    "answer": "The HoD of Computer Science and Engineering is Dr. Mahesh Kumar Patil. The department page lists 21 faculty members including the HoD, research in Networks, Image Processing, Data Mining, Big Data, Machine Learning and IoT, and a Developers Club (coordinator Prof. Amrutha N).",
+    "facts": ["F-19", "F-27", "F-42"],
+    "source_type": "official_website",
+    "source_url": "https://jcethbl.edu.in/cs.php",
+    "status": "approved",
+    "last_verified": "2026-11-27"
+  },
+  {
+    "slug": "departments-aiml-hod",
+    "category": "departments",
+    "question": "Who is the HoD of AI & ML Engineering and what areas does it cover?",
+    "aliases": [
+      "aiml hod name at jcet",
+      "artificial intelligence department topics",
+      "who is mr vishwanth h"
+    ],
+    "keywords": ["aiml", "hod", "vishwanth", "machine learning", "nlp", "robotics"],
+    "answer": "The HoD of Artificial Intelligence and Machine Learning Engineering is Mr. Vishwanth H. The department covers machine learning, deep learning, natural language processing, robotics and computer vision.",
+    "facts": ["F-20", "F-28"],
+    "source_type": "official_website",
+    "source_url": "https://jcethbl.edu.in/aiml.php",
+    "status": "approved",
+    "last_verified": "2026-11-27"
+  },
+  {
+    "slug": "departments-ece-hod",
+    "category": "departments",
+    "question": "Who is the HoD of Electronics and Communication Engineering?",
+    "aliases": [
+      "ece hod name jcet hubli",
+      "head of electronics and communication department",
+      "who is prasanna pattanashetty"
+    ],
+    "keywords": ["ece", "hod", "prasanna", "pattanashetty", "electronics"],
+    "answer": "The Head of the Department of Electronics and Communication Engineering is Mr. Prasanna Pattanashetty.",
+    "facts": ["F-21"],
+    "source_type": "official_website",
+    "source_url": "https://jcethbl.edu.in/ec.php",
+    "status": "approved",
+    "last_verified": "2026-11-27"
+  },
+  {
+    "slug": "departments-me-hod",
+    "category": "departments",
+    "question": "Who is the HoD of Mechanical Engineering and does ME have a club?",
+    "aliases": [
+      "mech hod name jcet",
+      "mechanical engineering robotics club",
+      "who is dr sathyanarayana achari"
+    ],
+    "keywords": ["mechanical", "hod", "sathyanarayana", "achari", "robotics", "prabhudev"],
+    "answer": "The Head of the Department of Mechanical Engineering is Dr. A. Sathyanarayana Achari. The department also has the Mechanical Engineering Robotics Club (faculty coordinator Prof. Prabhudev M).",
+    "facts": ["F-22", "F-42"],
+    "source_type": "official_website",
+    "source_url": "https://jcethbl.edu.in/me.php",
+    "status": "approved",
+    "last_verified": "2026-11-27"
+  },
+  {
+    "slug": "departments-civil-hod",
+    "category": "departments",
+    "question": "Who is the HoD of Civil Engineering and does Civil have a club?",
+    "aliases": [
+      "civil hod name jcet",
+      "civil engineering eco club",
+      "who is naveen b shirur"
+    ],
+    "keywords": ["civil", "hod", "naveen", "shirur", "eco", "tushar"],
+    "answer": "The Head of the Department of Civil Engineering is Mr. Naveen B Shirur. The department has the Civil Engineering Eco Club (faculty coordinator Prof. Tushar Prabhakar).",
+    "facts": ["F-23", "F-42"],
+    "source_type": "official_website",
+    "source_url": "https://jcethbl.edu.in/cv.php",
+    "status": "approved",
+    "last_verified": "2026-11-27"
+  },
+  {
+    "slug": "departments-mba-hod",
+    "category": "departments",
+    "question": "Who leads the MBA department and what specializations are offered?",
+    "aliases": [
+      "mba hod and pg coordinator at jcet",
+      "mba specializations at jcet hubli",
+      "ms akshata and dr s b hegde"
+    ],
+    "keywords": ["mba", "hod", "akshata", "hegde", "marketing", "finance"],
+    "answer": "In the MBA department, Ms. Akshata is listed as Head of Department and Dr S B Hegde is PG Coordinator. The program is affiliated to VTU, Belagavi, with dual specializations in Marketing and Finance.",
+    "facts": ["F-24"],
+    "source_type": "official_website",
+    "source_url": "https://jcethbl.edu.in/mba.php",
+    "status": "approved",
+    "last_verified": "2026-11-27"
+  },
+  {
+    "slug": "library-timings",
+    "category": "library",
+    "question": "When is the library open?",
+    "aliases": [
+      "lib timings on weekdays",
+      "library opening and closing hours",
+      "is library automated with koha"
+    ],
+    "keywords": ["library", "lib", "timings", "8:30", "6:00", "koha"],
+    "answer": "The Library and Information Center is open Monday to Friday, 8:30 am to 6:00 pm. It is automated with KOHA library management software, and users receive identity cards with bar-code technology.",
+    "facts": ["F-29"],
+    "source_type": "official_website",
+    "source_url": "https://jcethbl.edu.in/library.php",
+    "status": "approved",
+    "last_verified": "2026-11-27"
+  },
+  {
+    "slug": "library-collection-stats",
+    "category": "library",
+    "question": "How many books and journals are in the JCET library?",
+    "aliases": [
+      "total books and seating capacity in lib",
+      "library volumes and titles count",
+      "journals and newspapers in library"
+    ],
+    "keywords": ["9064", "1422", "200", "books", "volumes", "journals", "seating"],
+    "answer": "Library statistics: 9064 total volumes, 1422 total titles, 29 technical magazines and journals, 2 international journals, 200 seating capacity, 4 newspapers, and 1 employment news (page text also states over 8000 books).",
+    "facts": ["F-30"],
+    "source_type": "official_website",
+    "source_url": "https://jcethbl.edu.in/library.php",
+    "status": "approved",
+    "last_verified": "2026-11-27"
+  },
+  {
+    "slug": "library-services-facilities",
+    "category": "library",
+    "question": "What services and facilities does the library provide?",
+    "aliases": [
+      "opac and digital library at jcet",
+      "special motivation scheme extra books",
+      "wifi and reading room in lib"
+    ],
+    "keywords": ["opac", "wifi", "reading", "sms", "circulation", "reservation"],
+    "answer": "Library services include book circulation/reservation, reference, SDI, CAS, newspaper clipping, OPAC, and bibliographic service. Facilities include a digital library, 200-seat reading room, open access stacks, Wi-Fi, and the Special Motivation Scheme (SMS) for merit/topper students.",
+    "facts": ["F-31"],
+    "source_type": "official_website",
+    "source_url": "https://jcethbl.edu.in/library.php",
+    "status": "approved",
+    "last_verified": "2026-11-27"
+  },
+  {
+    "slug": "library-eresources",
+    "category": "library",
+    "question": "Which digital and VTU consortium e-resources are available in the library?",
+    "aliases": [
+      "ieee springer sciencedirect access in lib",
+      "nptel and shodhganga library links",
+      "online journals in jcet library"
+    ],
+    "keywords": ["ieee", "nptel", "sciencedirect", "springer", "proquest", "shodhganga"],
+    "answer": "Library e-resources include IEEE Xplore, ERIC, NPTEL, VTU E-Learning, DOAJ, DOAB, Shodhganga, Free Book Centre, and Bookboon. VTU consortium resources include ScienceDirect, ProQuest, Springer, IEEE Xplore, Taylor & Francis, NDLI, and Emerald Insight.",
+    "facts": ["F-32", "F-33"],
+    "source_type": "official_website",
+    "source_url": "https://jcethbl.edu.in/library.php",
+    "status": "approved",
+    "last_verified": "2026-11-27"
+  },
+  {
+    "slug": "transport-bus-routes",
+    "category": "transport",
+    "question": "Which bus routes does the college have?",
+    "aliases": [
+      "jcet bus routes in hubli dharwad",
+      "does college bus go to keshwapur and railway station",
+      "college transport coverage"
+    ],
+    "keywords": ["bus", "routes", "gadag", "keshwapur", "dharwad", "siddaroodha"],
+    "answer": "College buses run in all directions of Hubballi-Dharwad, including Gadag Road/Railway Station, Keshwapur, Shri Siddaroodha Swami Matha, and Dharwad.",
+    "facts": ["F-35"],
+    "source_type": "official_website",
+    "source_url": "https://jcethbl.edu.in/transportation.php",
+    "status": "approved",
+    "last_verified": "2026-11-27"
+  },
+  {
+    "slug": "transport-bus-timings",
+    "category": "transport",
+    "question": "Where can I check college bus timings and exam-day schedules?",
+    "aliases": [
+      "shift 1 and shift 2 bus timings",
+      "exam session bus schedule",
+      "do bus timings change during exams"
+    ],
+    "keywords": ["bus", "timings", "shift-1", "shift-2", "examination", "drivers"],
+    "answer": "Shift-1 and Shift-2 timing PDFs and morning/afternoon examination-session timings are published on https://jcethbl.edu.in/transportation.php. Bus timings and numbers may change for exams/classes (intimated prior); enquire with drivers before boarding.",
+    "facts": ["F-35"],
+    "source_type": "official_website",
+    "source_url": "https://jcethbl.edu.in/transportation.php",
+    "status": "approved",
+    "last_verified": "2026-11-27"
+  },
+  {
+    "slug": "placement-reports",
+    "category": "placement",
+    "question": "Where can I find JCET placement reports and recruiters?",
+    "aliases": [
+      "placement cell reports pdf",
+      "companies recruiting at jcet hubli",
+      "placement years available on website"
+    ],
+    "keywords": ["placement", "recruiters", "reports", "2024-25", "pdfs"],
+    "answer": "Placement reports for 2020-21, 2021-22, 2022-23, 2023-24 and 2024-25 are listed as PDFs on https://jcethbl.edu.in/placement.php, and the home page features an Our Recruiters section.",
+    "facts": ["F-36"],
+    "source_type": "official_website",
+    "source_url": "https://jcethbl.edu.in/placement.php",
+    "status": "approved",
+    "last_verified": "2026-11-27"
+  },
+  {
+    "slug": "placement-statistics-unknown",
+    "category": "placement",
+    "question": "What is the highest package or placement percentage at JCET?",
+    "aliases": [
+      "average salary package in cse",
+      "how many students got placed last year",
+      "highest ctc at jcet hubli"
+    ],
+    "keywords": ["package", "salary", "percentage", "statistics", "ctc"],
+    "answer": "Detailed placement statistics (package figures and counts inside PDFs) are not published as text on the official website (checked 27 Nov 2026). Please contact the college office at 0836-2002117 or contactus@jcethbl.edu.in.",
+    "facts": ["KU-08", "F-03", "F-04"],
+    "source_type": "official_website",
+    "source_url": "https://jcethbl.edu.in/placement.php",
+    "status": "approved",
+    "last_verified": "2026-11-27"
+  },
+  {
+    "slug": "scholarship-portal",
+    "category": "scholarship",
+    "question": "Which scholarship portal is linked on the JCET website?",
+    "aliases": [
+      "karnataka ssp scholarship link",
+      "postmatric scholarship portal",
+      "where to apply for state scholarship"
+    ],
+    "keywords": ["scholarship", "ssp", "karnataka", "postmatric", "portal"],
+    "answer": "The JCET website links to the Karnataka State Scholarship Portal at https://ssp.postmatric.karnataka.gov.in/",
+    "facts": ["F-37"],
+    "source_type": "official_website",
+    "source_url": "https://jcethbl.edu.in/",
+    "status": "approved",
+    "last_verified": "2026-11-27"
+  },
+  {
+    "slug": "scholarship-college-specific",
+    "category": "scholarship",
+    "question": "Does JCET offer college-specific scholarships or fee waivers?",
+    "aliases": [
+      "merit scholarship by jcet management",
+      "fee concession for toppers",
+      "institutional scholarship details"
+    ],
+    "keywords": ["scholarship", "waiver", "concession", "merit"],
+    "answer": "College-specific scholarships are not published on the official website (checked 27 Nov 2026; only the State Scholarship Portal link is listed). Please contact the college office at 0836-2002117 or contactus@jcethbl.edu.in.",
+    "facts": ["KU-09", "F-03", "F-04"],
+    "source_type": "official_website",
+    "source_url": "https://jcethbl.edu.in/",
+    "status": "approved",
+    "last_verified": "2026-11-27"
+  },
+  {
+    "slug": "facilities-campus-programs",
+    "category": "facilities",
+    "question": "What student initiatives like NSS, UBA, IIC, and Virtual Lab are at JCET?",
+    "aliases": [
+      "does jcet have nss and iic",
+      "unnat bharat abhiyan and virtual lab links",
+      "innovation cell and aicte feedback"
+    ],
+    "keywords": ["nss", "uba", "iic", "virtual lab", "aicte"],
+    "answer": "The website menu lists pages/links for NSS (https://jcethbl.edu.in/nss.php), Unnat Bharat Abhiyan (https://jcethbl.edu.in/uba.php), Institution Innovation Cell (https://iic.mic.gov.in/), Virtual Lab (https://www.vlab.co.in/), and AICTE feedback.",
+    "facts": ["F-40"],
+    "source_type": "official_website",
+    "source_url": "https://jcethbl.edu.in/",
+    "status": "approved",
+    "last_verified": "2026-11-27"
+  },
+  {
+    "slug": "facilities-canteen-sports-medical",
+    "category": "facilities",
+    "question": "Does JCET have a cafeteria, sports ground, gym, or medical room?",
+    "aliases": [
+      "canteen and food facilities on campus",
+      "sports and gymnasium at jcet hubli",
+      "medical room or health center"
+    ],
+    "keywords": ["cafeteria", "canteen", "sports", "gym", "medical"],
+    "answer": "Details on cafeteria, sports, gym, and medical facilities are not published on the official website (checked 27 Nov 2026). Please contact the college office at 0836-2002117 or contactus@jcethbl.edu.in.",
+    "facts": ["KU-10", "F-03", "F-04"],
+    "source_type": "official_website",
+    "source_url": "https://jcethbl.edu.in/",
+    "status": "approved",
+    "last_verified": "2026-11-27"
+  },
+  {
+    "slug": "academics-vtu-syllabus",
+    "category": "academics",
+    "question": "Where can I find the VTU scheme, syllabus, and notifications?",
+    "aliases": [
+      "vtu be syllabus link",
+      "latest vtu circulars and notifications",
+      "scheme and syllabus page"
+    ],
+    "keywords": ["vtu", "syllabus", "scheme", "notifications", "academics"],
+    "answer": "The Academics menu links to VTU notifications (https://vtu.ac.in/en/category/administration/) and the VTU B.E. scheme and syllabus page (https://vtu.ac.in/en/b-e-scheme-syllabus/#menu07).",
+    "facts": ["F-39"],
+    "source_type": "official_website",
+    "source_url": "https://jcethbl.edu.in/",
+    "status": "approved",
+    "last_verified": "2026-11-27"
+  },
+  {
+    "slug": "academics-calendar-holidays",
+    "category": "academics",
+    "question": "Where can I check the academic calendar and holiday list?",
+    "aliases": [
+      "semester start date and holidays",
+      "jcet holiday calendar pdf",
+      "academic schedule for current sem"
+    ],
+    "keywords": ["calendar", "holiday", "academic", "semester"],
+    "answer": "The academic/holiday calendar is not published on the official website (checked 27 Nov 2026). Please contact the college office at 0836-2002117 or contactus@jcethbl.edu.in.",
+    "facts": ["KU-06", "F-03", "F-04"],
+    "source_type": "official_website",
+    "source_url": "https://jcethbl.edu.in/",
+    "status": "approved",
+    "last_verified": "2026-11-27"
+  },
+  {
+    "slug": "exams-question-papers",
+    "category": "exams",
+    "question": "Where can I get previous VTU question papers?",
+    "aliases": [
+      "old question papers google drive link",
+      "previous year exam papers in library",
+      "download vtu question papers"
+    ],
+    "keywords": ["question", "papers", "drive", "library", "previous"],
+    "answer": "Previous question papers are available through the Google Drive folder linked on the library page: https://drive.google.com/drive/folders/1B2ZB-MBuJoiUcO3Vb9uc8dEVoMemCkT7",
+    "facts": ["F-34"],
+    "source_type": "official_website",
+    "source_url": "https://jcethbl.edu.in/library.php",
+    "status": "approved",
+    "last_verified": "2026-11-27"
+  },
+  {
+    "slug": "exams-timetable-dates",
+    "category": "exams",
+    "question": "When are VTU exam timetable dates released?",
+    "aliases": [
+      "semester exam time table",
+      "vtu exam schedule dates",
+      "when do theory exams start"
+    ],
+    "keywords": ["exam", "timetable", "dates", "schedule", "vtu"],
+    "answer": "Exam timetable dates are published by VTU and are not published on the JCET website (checked 27 Nov 2026). Check VTU notifications at https://vtu.ac.in/en/category/administration/ or contact the college office at 0836-2002117 / contactus@jcethbl.edu.in.",
+    "facts": ["KU-07", "F-39", "F-03", "F-04"],
+    "source_type": "official_website",
+    "source_url": "https://jcethbl.edu.in/",
+    "status": "approved",
+    "last_verified": "2026-11-27"
+  },
+  {
+    "slug": "policy-grievance-forms",
+    "category": "policy",
+    "question": "How do students submit an SC/ST or general grievance?",
+    "aliases": [
+      "grievance redressal form link",
+      "sc st complaint form at jcet",
+      "student grievance google form"
+    ],
+    "keywords": ["grievance", "sc/st", "complaint", "form", "academics"],
+    "answer": "The Academics menu lists an SC/ST Grievance form and an Other Grievance form via Google Forms: https://forms.gle/p8nPzTU4XghgxoVy8",
+    "facts": ["F-38"],
+    "source_type": "official_website",
+    "source_url": "https://jcethbl.edu.in/",
+    "status": "approved",
+    "last_verified": "2026-11-27"
+  },
+  {
+    "slug": "policy-hostel-unknown",
+    "category": "policy",
+    "question": "Does JCET Hubballi have hostel facilities and what are the rules?",
+    "aliases": [
+      "boys and girls hostel at jcet hubli",
+      "hostel fees and room availability",
+      "is hostel available near campus"
+    ],
+    "keywords": ["hostel", "accommodation", "rooms", "rules"],
+    "answer": "Hostel facilities and rules are not published on the official website (checked 27 Nov 2026). Please contact the college office at 0836-2002117 or contactus@jcethbl.edu.in.",
+    "facts": ["KU-01", "F-03", "F-04"],
+    "source_type": "official_website",
+    "source_url": "https://jcethbl.edu.in/",
+    "status": "approved",
+    "last_verified": "2026-11-27"
+  },
+  {
+    "slug": "policy-fee-structure-unknown",
+    "category": "policy",
+    "question": "What is the tuition fee structure for B.E. and MBA?",
+    "aliases": [
+      "annual fees for cse and aiml",
+      "management quota fees at jcet",
+      "cet and comedk fee structure"
+    ],
+    "keywords": ["fee", "fees", "tuition", "structure", "cost"],
+    "answer": "The fee structure is not published on the official website (checked 27 Nov 2026). Please contact the college office at 0836-2002117 or contactus@jcethbl.edu.in.",
+    "facts": ["KU-02", "F-03", "F-04"],
+    "source_type": "official_website",
+    "source_url": "https://jcethbl.edu.in/admission.php",
+    "status": "approved",
+    "last_verified": "2026-11-27"
+  },
+  {
+    "slug": "policy-attendance-unknown",
+    "category": "policy",
+    "question": "What is the minimum attendance requirement at JCET?",
+    "aliases": [
+      "attendance percentage required for vtu exam",
+      "condonation rule for low attendance",
+      "minimum attendance policy"
+    ],
+    "keywords": ["attendance", "minimum", "percentage", "rule"],
+    "answer": "The minimum attendance requirement is not published on the official website (checked 27 Nov 2026). Please contact the college office at 0836-2002117 or contactus@jcethbl.edu.in.",
+    "facts": ["KU-03", "F-03", "F-04"],
+    "source_type": "official_website",
+    "source_url": "https://jcethbl.edu.in/",
+    "status": "approved",
+    "last_verified": "2026-11-27"
+  },
+  {
+    "slug": "policy-id-card-unknown",
+    "category": "policy",
+    "question": "How do I apply for or replace a student ID card?",
+    "aliases": [
+      "lost college id card procedure",
+      "new student identity card process",
+      "duplicate id card issue"
+    ],
+    "keywords": ["id", "card", "identity", "lost", "duplicate"],
+    "answer": "The student ID card process is not published on the official website (checked 27 Nov 2026). Please contact the college office at 0836-2002117 or contactus@jcethbl.edu.in.",
+    "facts": ["KU-04", "F-03", "F-04"],
+    "source_type": "official_website",
+    "source_url": "https://jcethbl.edu.in/",
+    "status": "approved",
+    "last_verified": "2026-11-27"
+  },
+  {
+    "slug": "policy-bonafide-unknown",
+    "category": "policy",
+    "question": "How do I get a bonafide certificate from JCET?",
+    "aliases": [
+      "bonafide certificate application process",
+      "where to apply for study certificate",
+      "bonafide letter for bus pass or loan"
+    ],
+    "keywords": ["bonafide", "certificate", "letter", "study"],
+    "answer": "The bonafide certificate process is not published on the official website (checked 27 Nov 2026). Please contact the college office at 0836-2002117 or contactus@jcethbl.edu.in.",
+    "facts": ["KU-05", "F-03", "F-04"],
+    "source_type": "official_website",
+    "source_url": "https://jcethbl.edu.in/",
+    "status": "approved",
+    "last_verified": "2026-11-27"
+  }
+]

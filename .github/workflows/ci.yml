@@ -1,0 +1,48 @@
+name: CI
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+
+      - name: Set up Python from .python-version
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e43c8e172d5ab6
+        with:
+          python-version-file: .python-version
+          cache: pip
+
+      - name: Install dependencies
+        run: pip install -r requirements-dev.txt
+
+      - name: Run verification gate
+        run: python scripts/verify.py --ci --stage "$(python scripts/current_stage.py)"
+
+  commits:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout PR history
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 0
+
+      - name: Set up Python from .python-version
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e43c8e172d5ab6
+        with:
+          python-version-file: .python-version
+
+      - name: Validate PR commit messages
+        run: |
+          git log --format=%H origin/${{ github.base_ref }}..HEAD | while read -r sha; do
+            msg_file=$(mktemp)
+            git log -1 --format=%B "$sha" > "$msg_file"
+            python scripts/check_commit_msg.py "$msg_file"
+          done

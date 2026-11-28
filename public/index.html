@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>JCET Hubballi FAQ Chatbot</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/css/app.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="app-header">
+        <h1>JCET Hubballi FAQ Chatbot</h1>
+        <p class="subtitle">Jain College of Engineering and Technology, Hubballi</p>
+      </header>
+
+      <section class="notices" aria-label="Important notices">
+        <p id="disclaimer-banner" class="notice-disclaimer">
+          This assistant answers common questions using information published by JCET Hubballi. It
+          may be incomplete or out of date. Please confirm important details with the college
+          office.
+        </p>
+        <p id="privacy-banner" class="notice-privacy">
+          Please do not type personal details such as phone numbers, USN or Aadhaar numbers.
+        </p>
+      </section>
+
+      <section class="suggestions-section" aria-label="Starter questions">
+        <h2 class="section-heading">Common questions</h2>
+        <div id="starter-chips" class="chips-grid"></div>
+      </section>
+
+      <main class="chat-main">
+        <div id="chat-log" class="chat-log" role="log" aria-live="polite" aria-label="Chat messages"></div>
+        <p id="typing-indicator" class="typing-indicator" hidden aria-live="polite">
+          Looking up the knowledge base...
+        </p>
+
+        <form id="chat-form" class="chat-form" novalidate>
+          <label for="question-input" class="input-label">Ask a question about JCET</label>
+          <div class="input-row">
+            <input
+              id="question-input"
+              name="question"
+              type="text"
+              maxlength="300"
+              autocomplete="off"
+              placeholder="e.g., When is the library open?"
+              required
+            />
+            <button id="send-button" type="submit" class="send-btn">Send</button>
+          </div>
+        </form>
+      </main>
+
+      <footer class="app-footer">
+        <p id="footer-contacts">College office contacts loading...</p>
+      </footer>
+    </div>
+
+    <script type="module" src="/js/app.js"></script>
+  </body>
+</html>

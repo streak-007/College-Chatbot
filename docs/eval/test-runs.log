@@ -1,0 +1,3 @@
+2026-11-28T06:24:08Z | git=2bb2377 | thresholds_sha256=5749746d7558e308aad6c5dd187d5232fe917d2b4be967665dd43d6d4211670f | variant=lexical | top1=0.7600 | top3=0.8800 | oos_false=0.5000
+2026-11-28T06:28:38Z | git=2bb2377 | thresholds_sha256=5749746d7558e308aad6c5dd187d5232fe917d2b4be967665dd43d6d4211670f | variant=lexical | top1=0.7600 | top3=0.8800 | oos_false=0.5000
+2026-11-28T06:44:35Z | git=04d9c42 | thresholds_sha256=167757c9a8654de9f470bf7990051342d1aba716281f78b45637a4548d22af06 | variant=lexical | top1=0.7600 | top3=0.8800 | oos_false=0.5000

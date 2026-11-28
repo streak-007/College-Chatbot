@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>JCET Hubballi FAQ Admin Console</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/admin/admin.css">
+</head>
+<body>
+  <header class="topbar">
+    <h1>JCET FAQ Admin Console</h1>
+    <div class="topbar-actions">
+      <span id="admin-user-label" class="user-label"></span>
+      <button id="signout-btn" type="button" class="btn btn-secondary hidden">Sign out</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <div id="status-banner" class="banner hidden" role="status" aria-live="polite"></div>
+
+    <section id="login-section" class="card">
+      <h2>Admin Sign In</h2>
+      <p class="muted">Sign in with your admin account. Tokens stay in memory only.</p>
+      <form id="login-form">
+        <label for="login-email">Email</label>
+        <input id="login-email" name="email" type="email" autocomplete="username" required>
+        <label for="login-password">Password</label>
+        <input id="login-password" name="password" type="password" autocomplete="current-password" required>
+        <button type="submit" class="btn btn-primary">Sign in</button>
+      </form>
+    </section>
+
+    <div id="dashboard-section" class="hidden">
+      <section class="card toolbar">
+        <h2>Knowledge Base</h2>
+        <div class="toolbar-row">
+          <label for="faq-search" class="sr-only">Search FAQs</label>
+          <input id="faq-search" type="search" placeholder="Search slug, question, or answer">
+          <label for="faq-status-filter" class="sr-only">Filter by status</label>
+          <select id="faq-status-filter">
+            <option value="">All statuses</option>
+            <option value="approved">approved</option>
+            <option value="needs_review">needs_review</option>
+            <option value="draft">draft</option>
+            <option value="archived">archived</option>
+          </select>
+          <button id="new-faq-btn" type="button" class="btn btn-primary">New FAQ</button>
+          <button id="reindex-btn" type="button" class="btn btn-secondary">Reindex Embeddings</button>
+          <button id="export-btn" type="button" class="btn btn-secondary">Export JSON</button>
+        </div>
+        <p class="muted">Reindex uses the daily embedding budget when enabled; otherwise returns 409.</p>
+        <div class="table-wrap">
+          <table id="faq-table">
+            <thead>
+              <tr>
+                <th>Slug</th>
+                <th>Category</th>
+                <th>Status</th>
+                <th>Question</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="faq-tbody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="editor-section" class="card">
+        <h2 id="editor-heading">Create / Edit FAQ</h2>
+        <form id="faq-form">
+          <div class="grid-2">
+            <div>
+              <label for="f-slug">Slug</label>
+              <input id="f-slug" type="text" required placeholder="e.g. tuition-fee-structure">
+            </div>
+            <div>
+              <label for="f-category">Category</label>
+              <select id="f-category" required>
+                <option value="about">about</option>
+                <option value="admission">admission</option>
+                <option value="academics">academics</option>
+                <option value="departments">departments</option>
+                <option value="library">library</option>
+                <option value="transport">transport</option>
+                <option value="placement">placement</option>
+                <option value="scholarship">scholarship</option>
+                <option value="contact">contact</option>
+                <option value="facilities">facilities</option>
+                <option value="exams">exams</option>
+                <option value="policy">policy</option>
+              </select>
+            </div>
+            <div>
+              <label for="f-status">Status</label>
+              <select id="f-status" required>
+                <option value="draft">draft</option>
+                <option value="needs_review">needs_review</option>
+                <option value="approved">approved</option>
+                <option value="archived">archived</option>
+              </select>
+            </div>
+            <div>
+              <label for="f-last-verified">Last Verified (YYYY-MM-DD)</label>
+              <input id="f-last-verified" type="text" placeholder="2026-11-27">
+            </div>
+            <div>
+              <label for="f-source-type">Source Type</label>
+              <select id="f-source-type" required>
+                <option value="official_website">official_website</option>
+                <option value="college_office">college_office</option>
+                <option value="vtu">vtu</option>
+                <option value="government">government</option>
+                <option value="third_party">third_party</option>
+                <option value="none">none</option>
+              </select>
+            </div>
+            <div>
+              <label for="f-source-url">Source URL (https:// or blank)</label>
+              <input id="f-source-url" type="url" placeholder="https://jcethbl.edu.in/">
+            </div>
+          </div>
+          <label for="f-question">Question</label>
+          <input id="f-question" type="text" required minlength="5" maxlength="300">
+          <label for="f-aliases">Aliases (comma-separated)</label>
+          <input id="f-aliases" type="text" placeholder="fee structure, annual tuition">
+          <label for="f-keywords">Keywords (comma-separated)</label>
+          <input id="f-keywords" type="text" placeholder="fee, tuition, kcet">
+          <label for="f-facts">Cited Fact IDs (comma-separated, e.g. F-01, F-02)</label>
+          <input id="f-facts" type="text" placeholder="F-01">
+          <label for="f-answer">Answer (grounded in cited facts)</label>
+          <textarea id="f-answer" rows="4" required minlength="10" maxlength="1200"></textarea>
+          <div class="btn-row">
+            <button id="save-faq-btn" type="submit" class="btn btn-primary">Save FAQ</button>
+            <button id="archive-faq-btn" type="button" class="btn btn-danger hidden">Archive FAQ</button>
+            <button id="reset-form-btn" type="button" class="btn btn-secondary">Clear</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="card">
+        <h2>How would the bot answer? (Preview)</h2>
+        <form id="preview-form" class="toolbar-row">
+          <label for="preview-q" class="sr-only">Test question</label>
+          <input id="preview-q" type="text" placeholder="Ask a test question (no logging, no LLM)">
+          <button type="submit" class="btn btn-primary">Preview</button>
+        </form>
+        <pre id="preview-output" class="preview-box"></pre>
+      </section>
+
+      <section class="card">
+        <h2>Unanswered Queries</h2>
+        <ul id="unanswered-list" class="item-list"></ul>
+      </section>
+
+      <section class="card">
+        <h2>Recent Feedback</h2>
+        <ul id="feedback-list" class="item-list"></ul>
+      </section>
+    </div>
+  </main>
+
+  <script type="module" src="/admin/admin.js"></script>
+</body>
+</html>
