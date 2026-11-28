@@ -8,6 +8,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Added
+- Stage 8 Hardening & QA (security, privacy, accessibility, performance, full traceability):
+  - `docs/security.md` (assets, trust boundaries, STRIDE-lite threat table, OWASP ASVS-L1 checklist) and `docs/privacy.md` (data inventory, Gemini disclosure, UI notice, purge/incident steps, DPDP Act under-18 note).
+  - `docs/test-plan.md` and `docs/test-report.md` (stage results, accessibility audit, defect log, load smoke summary, browser/device matrix).
+  - `scripts/load_smoke.py` (async `httpx` load smoke), `--history` flag in `scripts/scan_secrets.py`, and `--all` flag in `scripts/trace_matrix.py` (all 24 FR/NFR requirements covered).
+  - `tests/unit/test_hardening.py` (`S8-01`..`S8-08`: CSP/headers, 1,000-input fuzzing, canary PII/secret, route inventory, traceability, load smoke, privacy notice) and `tests/e2e/test_hardening_e2e.py` (`S8-09`: `axe-core` + 200% zoom reflow + `prefers-reduced-motion`).
 - Stage 7 Admin console (API, static UI, auth, validation, E2E):
   - `jcetbot/security/auth.py` (Supabase Auth password grant + get-user verification, `app_metadata.role == "admin"`, `<= 60 s` token-hash cache, `@admin_required` deny-by-default, 5/15m login rate limit fail-closed).
   - `jcetbot/core/kb_validation.py` and `jcetbot/api/admin.py` (`/api/admin/{login,faqs,faqs/<slug>,unanswered,feedback,reindex,export,preview}`, schema + grounding + provenance + transition checks, archive-only delete, KB cache invalidation, `admin_audit` logging).
