@@ -2,10 +2,12 @@
 
 from __future__ import annotations
 
+import httpx
 import pytest
 
 from app import create_app
 from jcetbot.config import Settings
+from jcetbot.store.supabase_rest import SupabaseRestClient
 
 
 @pytest.mark.req("FR-11")
@@ -40,3 +42,36 @@ def test_health_never_exposes_env_secrets() -> None:
     raw = resp.get_data(as_text=True)
     for secret in settings.secret_values():
         assert secret not in raw
+
+
+@pytest.mark.req("FR-11")
+def test_health_db_ok_and_degraded_without_leaking_url() -> None:
+    """S4-12: /api/health reports db=ok or db=degraded without leaking Supabase URLs/keys."""
+    sb_url = "https://secretref.supabase.co"
+    sb_key = "sb_secret_" + "health_test_key"
+
+    def _ok(_req: httpx.Request) -> httpx.Response:
+        return httpx.Response(200, json=[{"slug": "a"}])
+
+    app_ok = create_app(
+        Settings(app_env="test"),
+        supabase_client=SupabaseRestClient(sb_url, sb_key, transport=httpx.MockTransport(_ok)),
+    )
+    r_ok = app_ok.test_client().get("/api/health")
+    assert r_ok.status_code == 200
+    assert r_ok.get_json()["db"] == "ok"
+    assert sb_url not in r_ok.get_data(as_text=True)
+    assert sb_key not in r_ok.get_data(as_text=True)
+
+    def _fail(_req: httpx.Request) -> httpx.Response:
+        return httpx.Response(503)
+
+    app_deg = create_app(
+        Settings(app_env="test"),
+        supabase_client=SupabaseRestClient(
+            sb_url, sb_key, transport=httpx.MockTransport(_fail), sleep_fn=lambda _s: None
+        ),
+    )
+    r_deg = app_deg.test_client().get("/api/health")
+    assert r_deg.status_code == 200
+    assert r_deg.get_json()["db"] == "degraded"

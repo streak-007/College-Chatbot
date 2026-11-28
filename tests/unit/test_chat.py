@@ -5,11 +5,13 @@ from __future__ import annotations
 import uuid
 from pathlib import Path
 
+import httpx
 import pytest
 
 from app import create_app
 from jcetbot.config import Settings
 from jcetbot.security.headers import SECURITY_HEADERS
+from jcetbot.store.supabase_rest import SupabaseRestClient
 
 
 @pytest.mark.req("FR-01")
@@ -105,3 +107,24 @@ def test_chat_returns_503_when_snapshot_missing(tmp_path: Path) -> None:
     resp = client.post("/api/chat", json={"question": "When is the library open?"})
     assert resp.status_code == 503
     assert resp.get_json()["error"]["code"] == "unavailable"
+
+
+@pytest.mark.req("FR-08")
+def test_chat_degraded_true_when_supabase_unavailable() -> None:
+    """S4-06: When Supabase fails, /api/chat still returns 200 from snapshot with degraded=True."""
+
+    def _fail(_req: httpx.Request) -> httpx.Response:
+        return httpx.Response(503)
+
+    sb = SupabaseRestClient(
+        "https://example.supabase.co",
+        "sb_secret_" + "chat_degraded_test",
+        transport=httpx.MockTransport(_fail),
+        sleep_fn=lambda _s: None,
+    )
+    client = create_app(Settings(app_env="test"), supabase_client=sb).test_client()
+    resp = client.post("/api/chat", json={"question": "When is the library open?"})
+    assert resp.status_code == 200
+    data = resp.get_json()
+    assert data["degraded"] is True
+    assert data["route"] == "lexical"
