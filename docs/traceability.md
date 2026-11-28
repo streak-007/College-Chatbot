@@ -1,0 +1,28 @@
+# Requirement Traceability Matrix
+
+| Req ID | Target Stage(s) | Tagged Tests |
+|---|---|---|
+| FR-01 | 3 | _Pending_ |
+| FR-02 | 2, 3 | _Pending_ |
+| FR-03 | 2, 6 | _Pending_ |
+| FR-04 | 3 | _Pending_ |
+| FR-05 | 3 | _Pending_ |
+| FR-06 | 4 | _Pending_ |
+| FR-07 | 5, 6 | _Pending_ |
+| FR-08 | 6 | _Pending_ |
+| FR-09 | 7 | _Pending_ |
+| FR-10 | 1, 4 | `tests/unit/test_validate_kb.py::test_grounding_fails_on_ungrounded_phone_number`<br>`tests/unit/test_validate_kb.py::test_approved_entry_without_provenance_fails` |
+| FR-11 | 0, 4 | `tests/unit/test_health.py::test_health_returns_200_with_exact_keys`<br>`tests/unit/test_health.py::test_health_never_exposes_env_secrets` |
+| FR-12 | 4, 9 | _Pending_ |
+| FR-13 | 2, 4, 5 | _Pending_ |
+| FR-14 | 3 | _Pending_ |
+| NFR-01 | 8, 9 | _Pending_ |
+| NFR-02 | 6, 9 | _Pending_ |
+| NFR-03 | 3, 7, 8 | _Pending_ |
+| NFR-04 | 4, 8 | _Pending_ |
+| NFR-05 | 6 | _Pending_ |
+| NFR-06 | 3, 8 | _Pending_ |
+| NFR-07 | 5, 9 | _Pending_ |
+| NFR-08 | all | `tests/unit/test_trace_matrix.py::test_trace_matrix_passes_and_fails_on_fixtures` |
+| NFR-09 | 8 | _Pending_ |
+| NFR-10 | 10 | _Pending_ |

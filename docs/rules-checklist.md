@@ -27,9 +27,9 @@
 | R-03.10 | Rate limits, budget guards, fail-closed LLM / fail-open Q&A | No (Stage 3/5/6) | — | N-A |
 | R-03.11 | No agent may enable Gemini in production | No | `.env.example`, `jcetbot/config.py` | PASS |
 | R-04.1 | Answer only from approved KB / grounded composer | No (Stage 2/5) | — | N-A |
-| R-04.2 | Provenance + cited facts IDs validated | Yes (`validate_kb.py`, Stage 1+) | — | N-A |
+| R-04.2 | Provenance + cited facts IDs validated | Yes (`validate_kb.py`, Stage 1+) | `scripts/validate_kb.py`, `tests/unit/test_validate_kb.py` | PASS |
 | R-04.3 | Unknown => honest fallback with verified contacts | No (Stage 2+) | — | N-A |
-| R-04.4 | Copy contacts/URLs/numbers only from `facts.json` | No (Stage 1+) | — | N-A |
+| R-04.4 | Copy contacts/URLs/numbers only from `facts.json` | No (Stage 1+) | `data/facts.json`, `data/faq_seed.json` | PASS |
 | R-04.5 | UI shows disclaimer and no-PII notice | No (Stage 3+) | — | N-A |
 | R-05.1 | Python 3.12, type hints, `mypy --strict`, `ruff` | Yes (`verify.py`) | `pyproject.toml`, `docs/stage-reports/stage-00.md` | PASS |
 | R-05.2 | Functions <= 40 stmts, CC <= 10, files <= 400 lines | Yes (`ruff`, `check_rules.py`) | `pyproject.toml`, `scripts/check_rules.py` | PASS |
@@ -42,7 +42,7 @@
 | R-06.2 | Unit/integration offline & deterministic | No | `tests/unit/` | PASS |
 | R-06.3 | Coverage >= 85% overall, >= 95% `core`/`security` | Yes (`verify.py`) | `pyproject.toml`, `docs/stage-reports/stage-00.md` | PASS |
 | R-06.4 | Bug fix starts with failing regression test | No | — | N-A |
-| R-06.5 | Golden `test` split frozen (`test.sha256`) | Yes (`check_rules.py`, Stage 1+) | — | N-A |
+| R-06.5 | Golden `test` split frozen (`test.sha256`) | Yes (`check_rules.py`, Stage 1+) | `data/golden/test.sha256`, `tests/unit/test_golden.py` | PASS |
 | R-06.6 | Mocks match real contracts | No | — | N-A |
 | R-07.1 | Never commit to `main`; use `stage/NN-slug` | Yes (`pre-commit`) | `git branch` | PASS |
 | R-07.2 | Conventional Commits + `Stage:` and `Agent:` trailers | Yes (`check_commit_msg.py`) | `scripts/check_commit_msg.py` | PASS |
