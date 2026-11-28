@@ -8,6 +8,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Added
+- Stage 2 core lexical retrieval and evaluation harness:
+  - ADR `docs/decisions/0005-scikit-learn-tfidf.md` (Accepted: pure-Python TF-IDF after `scikit-learn` + `numpy` measured 225.29 MB > 150 MB).
+  - `jcetbot/core/stopwords.py`, `jcetbot/core/normalize.py`, `jcetbot/core/redact.py`, `jcetbot/core/lexical.py`, `jcetbot/core/router.py`.
+  - `scripts/eval_retrieval.py`, calibrated `data/thresholds.json`, and `docs/eval/stage-02-dev.md` (dev top-1 92.86%, top-3 100.00%, OOS false-answer 0.00%).
+  - Extended `scripts/verify.py` with `core_coverage` (`>= 95%`) gate and added Stage 2 unit tests (`S2-01`..`S2-11`).
 - Stage 1 requirements, KB schema, seed knowledge base, and golden evaluation sets:
   - `docs/srs.md`, `docs/db.md`, `docs/traceability.md`.
   - `data/facts.json` (42 facts + 11 known-unknowns verbatim from Appendix A), `data/schema/faq.schema.json`, `data/faq_seed.json` (47 approved entries across all 12 categories), `data/synonyms.json`.

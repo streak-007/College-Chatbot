@@ -21,14 +21,14 @@
 | R-03.4 | Validate all external input | No (Stage 3+) | — | N-A |
 | R-03.5 | Frontend: `textContent`, no inline JS/CSS/CDNs, CSP | Yes (`check_rules.py`) | `public/index.html`, `jcetbot/security/headers.py` | PASS |
 | R-03.6 | Admin endpoints deny-by-default + meta-test | No (Stage 7+) | — | N-A |
-| R-03.7 | PII redaction, HMAC-SHA256 IPs, <= 30d retention | No (Stage 2/4+) | — | N-A |
+| R-03.7 | PII redaction, HMAC-SHA256 IPs, <= 30d retention | No (Stage 2/4+) | `jcetbot/core/redact.py`, `tests/unit/test_redact.py` | PASS |
 | R-03.8 | PostgREST filters/RPC only, no SQL string building | No (Stage 4+) | — | N-A |
 | R-03.9 | Exact `==` pins + ADR + `docs/dependencies.md` + `pip-audit` | Yes (`check_rules.py`, `verify.py`) | `requirements.txt`, `requirements-dev.txt`, `docs/dependencies.md` | PASS |
 | R-03.10 | Rate limits, budget guards, fail-closed LLM / fail-open Q&A | No (Stage 3/5/6) | — | N-A |
 | R-03.11 | No agent may enable Gemini in production | No | `.env.example`, `jcetbot/config.py` | PASS |
-| R-04.1 | Answer only from approved KB / grounded composer | No (Stage 2/5) | — | N-A |
+| R-04.1 | Answer only from approved KB / grounded composer | No (Stage 2/5) | `jcetbot/core/lexical.py`, `tests/unit/test_lexical.py` | PASS |
 | R-04.2 | Provenance + cited facts IDs validated | Yes (`validate_kb.py`, Stage 1+) | `scripts/validate_kb.py`, `tests/unit/test_validate_kb.py` | PASS |
-| R-04.3 | Unknown => honest fallback with verified contacts | No (Stage 2+) | — | N-A |
+| R-04.3 | Unknown => honest fallback with verified contacts | No (Stage 2+) | `jcetbot/core/router.py`, `tests/unit/test_router.py` | PASS |
 | R-04.4 | Copy contacts/URLs/numbers only from `facts.json` | No (Stage 1+) | `data/facts.json`, `data/faq_seed.json` | PASS |
 | R-04.5 | UI shows disclaimer and no-PII notice | No (Stage 3+) | — | N-A |
 | R-05.1 | Python 3.12, type hints, `mypy --strict`, `ruff` | Yes (`verify.py`) | `pyproject.toml`, `docs/stage-reports/stage-00.md` | PASS |

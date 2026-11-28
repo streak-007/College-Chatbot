@@ -3,18 +3,18 @@
 | Req ID | Target Stage(s) | Tagged Tests |
 |---|---|---|
 | FR-01 | 3 | _Pending_ |
-| FR-02 | 2, 3 | _Pending_ |
-| FR-03 | 2, 6 | _Pending_ |
+| FR-02 | 2, 3 | `tests/unit/test_lexical.py::test_index_returns_exact_question_as_top1`<br>`tests/unit/test_lexical.py::test_non_approved_faqs_never_returned` |
+| FR-03 | 2, 6 | `tests/unit/test_router.py::test_decide_lexical_thresholds_and_margin` |
 | FR-04 | 3 | _Pending_ |
 | FR-05 | 3 | _Pending_ |
 | FR-06 | 4 | _Pending_ |
 | FR-07 | 5, 6 | _Pending_ |
 | FR-08 | 6 | _Pending_ |
 | FR-09 | 7 | _Pending_ |
-| FR-10 | 1, 4 | `tests/unit/test_validate_kb.py::test_grounding_fails_on_ungrounded_phone_number`<br>`tests/unit/test_validate_kb.py::test_approved_entry_without_provenance_fails` |
+| FR-10 | 1, 4 | `tests/unit/test_lexical.py::test_non_approved_faqs_never_returned`<br>`tests/unit/test_validate_kb.py::test_grounding_fails_on_ungrounded_phone_number`<br>`tests/unit/test_validate_kb.py::test_approved_entry_without_provenance_fails` |
 | FR-11 | 0, 4 | `tests/unit/test_health.py::test_health_returns_200_with_exact_keys`<br>`tests/unit/test_health.py::test_health_never_exposes_env_secrets` |
 | FR-12 | 4, 9 | _Pending_ |
-| FR-13 | 2, 4, 5 | _Pending_ |
+| FR-13 | 2, 4, 5 | `tests/unit/test_redact.py::test_redact_patterns`<br>`tests/unit/test_redact.py::test_redact_mixed_idempotent_and_no_false_positives` |
 | FR-14 | 3 | _Pending_ |
 | NFR-01 | 8, 9 | _Pending_ |
 | NFR-02 | 6, 9 | _Pending_ |
