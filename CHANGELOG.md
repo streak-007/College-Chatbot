@@ -5,9 +5,14 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased]
+## [1.0.0] - 2026-11-28
 
 ### Added
+- Stage 9 Release preparation & post-deploy verification:
+  - `docs/deployment.md` (environments, 24-var Appendix C matrix, step-by-step release, prod seed command, cron & `curl -I` checks, Vercel dashboard checklist).
+  - `docs/runbook.md` (incidents, key rotation incl. `IP_HASH_SALT` note, rollback, dependency updates, monthly KB review, quarterly quota re-check).
+  - `docs/release-checklist.md`, updated `docs/quotas.md` (`vercel build` commands + `283.62 MB` `.venv` footprint), and extended `scripts/smoke.py` (health, headers, 5 known Q&A, OOS fallback, 401 checks, `robots.txt`, no `Traceback`, 20-request `p95 < 1.5 s`).
+  - `tests/unit/test_smoke.py` (`S9-01`..`S9-04`).
 - Stage 8 Hardening & QA (security, privacy, accessibility, performance, full traceability):
   - `docs/security.md` (assets, trust boundaries, STRIDE-lite threat table, OWASP ASVS-L1 checklist) and `docs/privacy.md` (data inventory, Gemini disclosure, UI notice, purge/incident steps, DPDP Act under-18 note).
   - `docs/test-plan.md` and `docs/test-report.md` (stage results, accessibility audit, defect log, load smoke summary, browser/device matrix).
