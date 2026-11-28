@@ -3,11 +3,11 @@
 All responses include security headers (`Content-Security-Policy`, `X-Content-Type-Options`, `Referrer-Policy`, `Permissions-Policy`, `X-Frame-Options`).
 
 ## `GET /api/health`
-Returns service status without secrets or config values.
+Returns service status without secrets or config values (`db`: `ok` | `degraded` | `off`, cached 30 s).
 
 **Response `200`:**
 ```json
-{"status": "ok", "version": "dev", "db": "off", "llm": "off"}
+{"status": "ok", "version": "dev", "db": "ok", "llm": "off"}
 ```
 
 ## `GET /api/suggestions`
@@ -49,7 +49,15 @@ Answers a question from the approved KB. Requires `Content-Type: application/jso
 ```
 
 ## `POST /api/feedback`
-Validates thumbs-up/down feedback (`rating` in `{-1, 1}`, optional `comment` `<= 300` chars). Returns `202 Accepted` (Supabase persistence arrives in Stage 4).
+Validates thumbs-up/down feedback (`rating` in `{-1, 1}`, optional `comment` `<= 300` chars, PII-redacted) and persists to Supabase `public.feedback` when configured. Returns `202 Accepted`.
+
+## `GET /api/cron/daily`
+Requires `Authorization: Bearer <CRON_SECRET>` (constant-time compare; `401` otherwise). Runs a Supabase keep-alive query and purges `chat_logs` older than `LOG_RETENTION_DAYS`.
+
+**Response `200`:**
+```json
+{"purged": 0, "kb_count": 47}
+```
 
 **Request:**
 ```json

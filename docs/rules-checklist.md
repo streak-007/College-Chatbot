@@ -22,7 +22,7 @@
 | R-03.5 | Frontend: `textContent`, no inline JS/CSS/CDNs, CSP | Yes (`check_rules.py`) | `public/index.html`, `jcetbot/security/headers.py` | PASS |
 | R-03.6 | Admin endpoints deny-by-default + meta-test | No (Stage 7+) | — | N-A |
 | R-03.7 | PII redaction, HMAC-SHA256 IPs, <= 30d retention | No (Stage 2/4+) | `jcetbot/core/redact.py`, `tests/unit/test_redact.py` | PASS |
-| R-03.8 | PostgREST filters/RPC only, no SQL string building | No (Stage 4+) | — | N-A |
+| R-03.8 | PostgREST filters/RPC only, no SQL string building | Yes (`supabase_rest.py`, `test_supabase_rest.py`) | `jcetbot/store/supabase_rest.py` | PASS |
 | R-03.9 | Exact `==` pins + ADR + `docs/dependencies.md` + `pip-audit` | Yes (`check_rules.py`, `verify.py`) | `requirements.txt`, `requirements-dev.txt`, `docs/dependencies.md` | PASS |
 | R-03.10 | Rate limits, budget guards, fail-closed LLM / fail-open Q&A | No (Stage 3/5/6) | — | N-A |
 | R-03.11 | No agent may enable Gemini in production | No | `.env.example`, `jcetbot/config.py` | PASS |
@@ -53,7 +53,7 @@
 | R-08.1 | Non-obvious decisions get an ADR with 4 headings | Yes (`check_rules.py`) | `docs/decisions/` | PASS |
 | R-08.2 | Docs change in same PR as code | No | `README.md`, `docs/` | PASS |
 | R-09.1 | Total cost ₹0; no paid services or billing | No | `docs/quotas.md` | PASS |
-| R-09.2 | External calls: <= 10 s timeout, <= 2 retries, budget guard | No (Stage 4+) | — | N-A |
+| R-09.2 | External calls: <= 10 s timeout, <= 2 retries, budget guard | Yes (`supabase_rest.py`, `test_supabase_rest.py`) | `jcetbot/store/supabase_rest.py` | PASS |
 | R-09.3 | Quotas re-verified live at Stages 0, 5, 9 | No | `docs/quotas.md` (Vercel pending H-5) | PASS |
 | R-09.4 | Bundle < 350 MB, DB < 400 MB, retention enforced | No (Stage 9) | `vercel.json` | PASS |
 | R-10.1 | All state lives in repo files | No | `docs/PROGRESS.md` | PASS |

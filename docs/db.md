@@ -33,3 +33,7 @@ Schema defined in `supabase/migrations/0001_init.sql`.
    supabase db push
    ```
 3. Run **Security Advisor** in the Supabase Dashboard and record findings.
+
+## Applied Migration & Security Advisor Status
+- `supabase/migrations/0001_init.sql`: Ready to apply (`NOT APPLIED` yet — pending human H-3 `jcet-faq-dev` project creation; project ref never stored here).
+- Security Advisor: Pending first live apply (H-3).

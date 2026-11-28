@@ -8,6 +8,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Added
+- Stage 4 Supabase integration (`httpx` REST client, repositories, cron, and offline contract tests):
+  - `httpx==0.29.0` pinned in `requirements.txt` and `requirements-dev.txt` (`docs/dependencies.md`).
+  - `jcetbot/store/supabase_rest.py`, `jcetbot/store/faq_repo.py` (TTL cache + snapshot fallback), `jcetbot/store/logs_repo.py` (redacted logs + feedback + retention purge), `jcetbot/store/counters.py` (fail-closed RPC).
+  - `jcetbot/api/cron.py` (`GET /api/cron/daily` + `vercel.json` schedule `30 2 * * *`), wired `/api/chat`, `/api/feedback`, and `/api/health` (`db: ok|degraded|off` cached 30 s).
+  - `scripts/seed_faqs.py`, `scripts/export_kb.py`, `scripts/build_snapshot.py --from-db`.
+  - Offline `MockTransport` unit tests (`S4-01`..`S4-13`) and live Supabase tests (`S4-14`, `S4-16` marked `@pytest.mark.live`).
 - Stage 3 Flask API, static UI, security controls, and local E2E:
   - `scripts/build_snapshot.py`, `data/faq_snapshot.json`, `jcetbot/store/snapshot.py`.
   - `jcetbot/security/validation.py`, `jcetbot/security/ratelimit.py`, ADR `docs/decisions/0006-client-ip-header.md`.
