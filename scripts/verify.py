@@ -226,6 +226,13 @@ def build_steps(
         results.append(StepResult("docs_gate", "SKIP", 0.0, "--fast enabled"))
     else:
         results.append(_check_docs_gate(stage, repo_root))
+    results.append(
+        _run_step(
+            "check_docs",
+            [py, "scripts/check_docs.py"],
+            skip_reason="Stage < 10 or --fast" if (stage < 10 or fast) else None,  # noqa: PLR2004
+        )
+    )
     return results
 
 
