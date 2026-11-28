@@ -12,6 +12,7 @@ from pathlib import Path
 _STAGE_EVAL = 2
 _STAGE_E2E = 3
 _STAGE_LIVE = 4
+_STAGE_TEST_EVAL = 6
 
 _REQUIRED_REPORT_HEADINGS = (
     "## 1. Summary",
@@ -202,6 +203,15 @@ def build_steps(
             [py, "scripts/eval_retrieval.py", "--split", "dev", "--gate"],
             skip_reason=f"Stage < {_STAGE_EVAL} or --fast"
             if (stage < _STAGE_EVAL or fast)
+            else None,
+        )
+    )
+    results.append(
+        _run_step(
+            "eval_test_gate",
+            [py, "scripts/eval_retrieval.py", "--split", "test", "--gate"],
+            skip_reason=f"Stage < {_STAGE_TEST_EVAL} or --fast"
+            if (stage < _STAGE_TEST_EVAL or fast)
             else None,
         )
     )
