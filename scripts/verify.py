@@ -129,8 +129,17 @@ def build_steps(
     )
     pytest_cmd = [py, "-m", "pytest"]
     if not fast:
-        pytest_cmd.extend(["--cov=jcetbot", "--cov-report=term-missing", "--cov-fail-under=85"])
+        pytest_cmd.extend(
+            ["-m", "not slow", "--cov=jcetbot", "--cov-report=term-missing", "--cov-fail-under=85"]
+        )
     results.append(_run_step("pytest", pytest_cmd))
+    results.append(
+        _run_step(
+            "pytest_perf",
+            [py, "-m", "pytest", "-m", "slow"],
+            skip_reason="--fast enabled" if fast else None,
+        )
+    )
     results.append(
         _run_step(
             "core_coverage",
@@ -138,6 +147,8 @@ def build_steps(
                 py,
                 "-m",
                 "pytest",
+                "-m",
+                "not slow",
                 "--cov=jcetbot/core",
                 "--cov-report=term-missing",
                 "--cov-fail-under=95",
@@ -154,6 +165,8 @@ def build_steps(
                 py,
                 "-m",
                 "pytest",
+                "-m",
+                "not slow",
                 "--cov=jcetbot/security",
                 "--cov-report=term-missing",
                 "--cov-fail-under=95",

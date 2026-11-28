@@ -77,6 +77,7 @@ def test_non_approved_faqs_never_returned() -> None:
     assert all(c.slug == "approved-1" for c in results)
 
 
+@pytest.mark.slow
 def test_build_and_query_performance_200_synthetic_faqs() -> None:
     """S2-09: Build < 200 ms and query < 20 ms for 200 synthetic FAQs."""
     faqs = [

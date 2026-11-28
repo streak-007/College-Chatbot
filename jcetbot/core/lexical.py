@@ -69,9 +69,9 @@ class _TfidfSpace:
         vectors: list[Mapping[str, float]] = []
         for counts in term_counts:
             weighted = {term: float(tf) * idf[term] for term, tf in counts.items()}
-            norm_sq = sum(val * val for val in weighted.values())
-            if norm_sq > 0.0:
-                inv_norm = 1.0 / math.sqrt(norm_sq)
+            norm = math.hypot(*weighted.values())
+            if norm > 0.0:
+                inv_norm = 1.0 / norm
                 weighted = {term: val * inv_norm for term, val in weighted.items()}
             vectors.append(MappingProxyType(weighted))
         return cls(idf=MappingProxyType(idf), doc_vectors=tuple(vectors))
