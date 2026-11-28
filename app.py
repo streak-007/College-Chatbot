@@ -3,23 +3,25 @@
 from __future__ import annotations
 
 from pathlib import Path
-from typing import Any
 
 from flask import Flask, Response, send_from_directory
 
 from jcetbot.api.chat import chat_bp
+from jcetbot.api.cron import cron_bp
 from jcetbot.api.feedback import feedback_bp
 from jcetbot.api.health import health_bp
 from jcetbot.api.suggestions import suggestions_bp
 from jcetbot.config import Settings, load_settings
-from jcetbot.core.lexical import LexicalIndex
 from jcetbot.core.normalize import load_synonyms
 from jcetbot.core.router import load_thresholds
 from jcetbot.errors import register_error_handlers
 from jcetbot.logging_setup import configure_logging
 from jcetbot.security.headers import register_security_headers
 from jcetbot.security.ratelimit import SlidingWindowRateLimiter
-from jcetbot.store.snapshot import SnapshotError, load_snapshot
+from jcetbot.store.counters import CountersRepository
+from jcetbot.store.faq_repo import FaqRepository
+from jcetbot.store.logs_repo import LogsRepository
+from jcetbot.store.supabase_rest import SupabaseRestClient
 
 _PUBLIC_DIR = Path(__file__).resolve().parent / "public"
 
@@ -28,6 +30,7 @@ def create_app(
     settings: Settings | None = None,
     *,
     snapshot_path: Path | None = None,
+    supabase_client: SupabaseRestClient | None = None,
 ) -> Flask:
     """Create and configure the Flask application."""
     resolved = settings if settings is not None else load_settings()
@@ -40,23 +43,20 @@ def create_app(
         window_seconds=60.0,
     )
 
-    try:
-        snapshot = load_snapshot(snapshot_path)
-        synonyms = load_synonyms()
-        thresholds = load_thresholds()
-        index = LexicalIndex.build(
-            snapshot.faqs,
-            synonyms=synonyms,
-            lambda_weight=thresholds.lambda_weight,
-        )
-        faq_by_slug: dict[str, dict[str, Any]] = {str(f["slug"]): f for f in snapshot.faqs}
-        flask_app.config["LEXICAL_INDEX"] = index
-        flask_app.config["FAQ_BY_SLUG"] = faq_by_slug
-        flask_app.config["THRESHOLDS"] = thresholds
-    except SnapshotError:
-        flask_app.config["LEXICAL_INDEX"] = None
-        flask_app.config["FAQ_BY_SLUG"] = {}
-        flask_app.config["THRESHOLDS"] = None
+    client = supabase_client
+    if client is None and resolved.supabase_url and resolved.supabase_secret_key:
+        client = SupabaseRestClient(resolved.supabase_url, resolved.supabase_secret_key)
+
+    flask_app.config["SUPABASE_CLIENT"] = client
+    flask_app.config["FAQ_REPO"] = FaqRepository(
+        client,
+        ttl_seconds=resolved.kb_cache_ttl_seconds,
+        snapshot_path=snapshot_path,
+    )
+    flask_app.config["LOGS_REPO"] = LogsRepository(client, ip_hash_salt=resolved.ip_hash_salt)
+    flask_app.config["COUNTERS_REPO"] = CountersRepository(client)
+    flask_app.config["SYNONYMS"] = load_synonyms()
+    flask_app.config["THRESHOLDS"] = load_thresholds(Path(resolved.thresholds_file))
 
     register_security_headers(flask_app)
     register_error_handlers(flask_app)
@@ -64,6 +64,7 @@ def create_app(
     flask_app.register_blueprint(chat_bp)
     flask_app.register_blueprint(suggestions_bp)
     flask_app.register_blueprint(feedback_bp)
+    flask_app.register_blueprint(cron_bp)
 
     if resolved.app_env == "local":
 
