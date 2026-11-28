@@ -49,7 +49,8 @@ See `docs/rules-checklist.md` (R-03.8, R-09.2 PASS).
 - Followed ADR-0002 (`httpx` REST client with `apikey` header).
 
 ## 8. Defects found and fixed
-- None in runtime code; tightened `jcetbot/config.py` boolean parsing to strict `true`/`false` per Appendix C.
+- `F4-01` (found in §9.1 review): `vercel.json` had a duplicated `crons`/`headers` block nested inside `headers[0]`; fixed to have top-level `crons` and valid `headers[0]` schema.
+- Tightened `jcetbot/config.py` boolean parsing to strict `true`/`false` per Appendix C.
 
 ## 9. Known issues / UNVERIFIED items
 - Live Supabase integration (`S4-14`..`S4-16`, `A4-2`, `A4-3`, `A4-5` live) is `NOT RUN` until human completes H-3 (`jcet-faq-dev` project, `.env`, `0001_init.sql`, Security Advisor, `seed_faqs.py`).
