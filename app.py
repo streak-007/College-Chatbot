@@ -6,6 +6,7 @@ from pathlib import Path
 
 from flask import Flask, Response, send_from_directory
 
+from jcetbot.api.admin import admin_bp
 from jcetbot.api.chat import chat_bp
 from jcetbot.api.cron import cron_bp
 from jcetbot.api.feedback import feedback_bp
@@ -19,6 +20,7 @@ from jcetbot.llm.base import EmbeddingProvider, NullProvider, TextComposer
 from jcetbot.llm.budget import BudgetGuard
 from jcetbot.llm.gemini import CircuitBreaker, GeminiAdapter, GeminiConfig
 from jcetbot.logging_setup import configure_logging
+from jcetbot.security.auth import AdminAuthService
 from jcetbot.security.headers import register_security_headers
 from jcetbot.security.ratelimit import SlidingWindowRateLimiter
 from jcetbot.store.counters import CountersRepository
@@ -27,6 +29,21 @@ from jcetbot.store.logs_repo import LogsRepository
 from jcetbot.store.supabase_rest import SupabaseRestClient
 
 _PUBLIC_DIR = Path(__file__).resolve().parent / "public"
+
+
+def _register_local_static(flask_app: Flask) -> None:
+    @flask_app.get("/")
+    def serve_local_index() -> Response:
+        return send_from_directory(_PUBLIC_DIR, "index.html")
+
+    @flask_app.get("/admin")
+    @flask_app.get("/admin/")
+    def serve_local_admin() -> Response:
+        return send_from_directory(_PUBLIC_DIR, "admin/index.html")
+
+    @flask_app.get("/<path:filename>")
+    def serve_local_static(filename: str) -> Response:
+        return send_from_directory(_PUBLIC_DIR, filename)
 
 
 def create_app(
@@ -92,6 +109,10 @@ def create_app(
     flask_app.config["COMPOSER"] = composer
     flask_app.config["SYNONYMS"] = load_synonyms()
     flask_app.config["THRESHOLDS"] = load_thresholds(Path(resolved.thresholds_file))
+    flask_app.config["ADMIN_AUTH"] = AdminAuthService(
+        resolved.supabase_url,
+        resolved.supabase_publishable_key,
+    )
 
     register_security_headers(flask_app)
     register_error_handlers(flask_app)
@@ -100,16 +121,10 @@ def create_app(
     flask_app.register_blueprint(suggestions_bp)
     flask_app.register_blueprint(feedback_bp)
     flask_app.register_blueprint(cron_bp)
+    flask_app.register_blueprint(admin_bp)
 
     if resolved.app_env == "local":
-
-        @flask_app.get("/")
-        def serve_local_index() -> Response:
-            return send_from_directory(_PUBLIC_DIR, "index.html")
-
-        @flask_app.get("/<path:filename>")
-        def serve_local_static(filename: str) -> Response:
-            return send_from_directory(_PUBLIC_DIR, filename)
+        _register_local_static(flask_app)
 
     return flask_app
 
