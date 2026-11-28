@@ -231,11 +231,13 @@ class _AsyncWSGITransport(httpx.AsyncBaseTransport):
 @pytest.mark.req("NFR-01")
 def test_s8_06_load_smoke_no_5xx_and_429_under_flood() -> None:
     """S8-06: Async load smoke finishes with 0 5xx and triggers 429 under flood."""
-    app = create_app(Settings(app_env="test", rate_limit_per_min=15))
+    app = create_app(Settings(app_env="test", rate_limit_per_min=16))
+    # Warm up LexicalIndex before measuring load latency under coverage instrumentation
+    assert app.test_client().post("/api/chat", json={"question": "tuition fee"}).status_code == 200
     coro = load_smoke.run_load_smoke(
         "http://testserver",
         concurrency=4,
-        duration_s=0.6,
+        duration_s=1.2,
         transport=_AsyncWSGITransport(app),
     )
     with concurrent.futures.ThreadPoolExecutor(max_workers=1) as pool:
