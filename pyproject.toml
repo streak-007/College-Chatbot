@@ -1,0 +1,51 @@
+[project]
+name = "jcet-faq-chatbot"
+version = "0.0.0"
+description = "JCET Hubballi AI College FAQ Chatbot"
+readme = "README.md"
+requires-python = ">=3.11"
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "S", "C90", "PL", "SIM", "RUF", "T20"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["S101", "PLR2004", "S105", "S106"]
+"scripts/**" = ["T201"]
+
+[tool.ruff.lint.mccabe]
+max-complexity = 10
+
+[tool.ruff.lint.pylint]
+max-statements = 40
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+ignore_missing_imports = false
+files = ["jcetbot", "scripts"]
+
+[tool.pytest.ini_options]
+addopts = "-ra --strict-markers -m 'not live and not e2e'"
+testpaths = ["tests"]
+markers = [
+  "req(id): links a test to a requirement ID (FR/NFR)",
+  "live: tests that call external live services (never run in CI)",
+  "e2e: browser end-to-end tests",
+  "integration: integration tests using fakes/stubs",
+  "slow: slower tests",
+]
+
+[tool.coverage.run]
+branch = true
+source = ["jcetbot"]
+
+[tool.coverage.report]
+fail_under = 85
+show_missing = true
+
+[tool.bandit]
+exclude_dirs = ["tests"]

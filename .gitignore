@@ -1,0 +1,29 @@
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+.coverage.*
+htmlcov/
+
+# Node / Playwright / Vercel
+.vercel/
+node_modules/
+playwright-report/
+test-results/
+
+# Logs and OS
+*.log
+.DS_Store
+Thumbs.db
