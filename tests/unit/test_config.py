@@ -49,7 +49,7 @@ def test_config_gemini_embeddings_requires_key_and_model(
     """S0-02: Enabling Gemini embeddings without key/model raises ConfigError."""
     monkeypatch.setenv("GEMINI_EMBEDDINGS_ENABLED", "true")
     monkeypatch.delenv("GEMINI_API_KEY", raising=False)
-    monkeypatch.delenv("GEMINI_EMBED_MODEL", raising=False)
+    monkeypatch.delenv("GEMINI_EMBEDDING_MODEL", raising=False)
     with pytest.raises(ConfigError, match="GEMINI_EMBEDDINGS_ENABLED"):
         load_settings()
 
@@ -60,7 +60,7 @@ def test_config_gemini_generation_requires_key_and_model(
     """S0-02: Enabling Gemini generation without key/model raises ConfigError."""
     monkeypatch.setenv("GEMINI_GENERATION_ENABLED", "true")
     monkeypatch.setenv("GEMINI_API_KEY", "test-key")
-    monkeypatch.delenv("GEMINI_GEN_MODEL", raising=False)
+    monkeypatch.delenv("GEMINI_GENERATION_MODELS", raising=False)
     with pytest.raises(ConfigError, match="GEMINI_GENERATION_ENABLED"):
         load_settings()
 

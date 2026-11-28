@@ -58,9 +58,14 @@ class Settings:
     gemini_api_key: str = field(default="", repr=False)
     gemini_embeddings_enabled: bool = False
     gemini_generation_enabled: bool = False
-    gemini_embed_model: str = ""
-    gemini_gen_model: str = ""
+    gemini_embedding_model: str = ""
+    gemini_embedding_dim: int = 768
+    gemini_generation_models: tuple[str, ...] = ()
+    gemini_timeout_seconds: int = 8
     gemini_daily_budget: int = 150
+    gemini_per_ip_daily: int = 10
+    gemini_breaker_failures: int = 3
+    gemini_breaker_seconds: int = 120
     rate_limit_per_min: int = 20
     kb_cache_ttl_seconds: int = 300
     log_retention_days: int = 30
@@ -93,10 +98,26 @@ def load_settings() -> Settings:
     gemini_generation_enabled = _parse_bool(
         "GEMINI_GENERATION_ENABLED", os.environ.get("GEMINI_GENERATION_ENABLED"), False
     )
-    gemini_embed_model = os.environ.get("GEMINI_EMBED_MODEL", "").strip()
-    gemini_gen_model = os.environ.get("GEMINI_GEN_MODEL", "").strip()
+    gemini_embedding_model = os.environ.get("GEMINI_EMBEDDING_MODEL", "").strip()
+    gemini_embedding_dim = _parse_int(
+        "GEMINI_EMBEDDING_DIM", os.environ.get("GEMINI_EMBEDDING_DIM"), 768, min_value=1
+    )
+    raw_gen_models = os.environ.get("GEMINI_GENERATION_MODELS", "").strip()
+    gemini_generation_models = tuple(m.strip() for m in raw_gen_models.split(",") if m.strip())
+    gemini_timeout_seconds = _parse_int(
+        "GEMINI_TIMEOUT_SECONDS", os.environ.get("GEMINI_TIMEOUT_SECONDS"), 8, min_value=1
+    )
     gemini_daily_budget = _parse_int(
         "GEMINI_DAILY_BUDGET", os.environ.get("GEMINI_DAILY_BUDGET"), 150, min_value=0
+    )
+    gemini_per_ip_daily = _parse_int(
+        "GEMINI_PER_IP_DAILY", os.environ.get("GEMINI_PER_IP_DAILY"), 10, min_value=0
+    )
+    gemini_breaker_failures = _parse_int(
+        "GEMINI_BREAKER_FAILURES", os.environ.get("GEMINI_BREAKER_FAILURES"), 3, min_value=1
+    )
+    gemini_breaker_seconds = _parse_int(
+        "GEMINI_BREAKER_SECONDS", os.environ.get("GEMINI_BREAKER_SECONDS"), 120, min_value=1
     )
     rate_limit_per_min = _parse_int(
         "RATE_LIMIT_PER_MIN", os.environ.get("RATE_LIMIT_PER_MIN"), 20, min_value=1
@@ -111,13 +132,13 @@ def load_settings() -> Settings:
         os.environ.get("THRESHOLDS_FILE", "data/thresholds.json").strip() or "data/thresholds.json"
     )
 
-    if gemini_embeddings_enabled and (not gemini_api_key or not gemini_embed_model):
+    if gemini_embeddings_enabled and (not gemini_api_key or not gemini_embedding_model):
         raise ConfigError(
-            "GEMINI_EMBEDDINGS_ENABLED=true requires both GEMINI_API_KEY and GEMINI_EMBED_MODEL"
+            "GEMINI_EMBEDDINGS_ENABLED=true requires GEMINI_API_KEY and GEMINI_EMBEDDING_MODEL"
         )
-    if gemini_generation_enabled and (not gemini_api_key or not gemini_gen_model):
+    if gemini_generation_enabled and (not gemini_api_key or not gemini_generation_models):
         raise ConfigError(
-            "GEMINI_GENERATION_ENABLED=true requires both GEMINI_API_KEY and GEMINI_GEN_MODEL"
+            "GEMINI_GENERATION_ENABLED=true requires GEMINI_API_KEY and GEMINI_GENERATION_MODELS"
         )
 
     return Settings(
@@ -130,9 +151,14 @@ def load_settings() -> Settings:
         gemini_api_key=gemini_api_key,
         gemini_embeddings_enabled=gemini_embeddings_enabled,
         gemini_generation_enabled=gemini_generation_enabled,
-        gemini_embed_model=gemini_embed_model,
-        gemini_gen_model=gemini_gen_model,
+        gemini_embedding_model=gemini_embedding_model,
+        gemini_embedding_dim=gemini_embedding_dim,
+        gemini_generation_models=gemini_generation_models,
+        gemini_timeout_seconds=gemini_timeout_seconds,
         gemini_daily_budget=gemini_daily_budget,
+        gemini_per_ip_daily=gemini_per_ip_daily,
+        gemini_breaker_failures=gemini_breaker_failures,
+        gemini_breaker_seconds=gemini_breaker_seconds,
         rate_limit_per_min=rate_limit_per_min,
         kb_cache_ttl_seconds=kb_cache_ttl_seconds,
         log_retention_days=log_retention_days,

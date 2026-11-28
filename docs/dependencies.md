@@ -8,6 +8,7 @@
 |---|---|---|---|---|
 | `Flask` | `3.1.3` | WSGI web framework & Vercel zero-config runtime | `BSD-3-Clause` | Routing, JSON responses, error handling, and WSGI lifecycle are far cleaner and safer than `http.server` |
 | `httpx` | `0.29.0` | Thin REST client for Supabase PostgREST/RPC/Auth (ADR-0002) | `BSD-3-Clause` | Clean timeouts, `MockTransport` for offline tests, and explicit `apikey` header control |
+| `google-genai` | `3.6.1` | Flag-gated Gemini embeddings & grounded composer (ADR-0007) | `Apache-2.0` | Official Google GenAI SDK with `EmbedContentConfig` (`output_dimensionality`) & structured JSON `GenerateContentConfig` |
 
 ## Development Dependencies (`requirements-dev.txt`)
 
@@ -15,6 +16,7 @@
 |---|---|---|---|---|
 | `Flask` | `3.1.3` | Runtime framework (included for single-command dev install) | `BSD-3-Clause` | See above |
 | `httpx` | `0.29.0` | Runtime REST client (included for single-command dev install) | `BSD-3-Clause` | See above |
+| `google-genai` | `3.6.1` | Runtime Gemini SDK (flag-gated; included for single-command dev install) | `Apache-2.0` | See above |
 | `pytest` | `9.2.0` | Test runner and markers (`@pytest.mark.req`) | `MIT` | Parametrization, fixtures, marker filtering, and plugins exceed `unittest` |
 | `pytest-cov` | `7.1.0` | Branch coverage reporting and 85% gate | `MIT` | Integrates `coverage.py` threshold enforcement into `pytest` |
 | `ruff` | `0.17.6` | Fast linter (`C901`, `PLR0915`, `T20`, `S`) and formatter | `MIT` | Replaces flake8/isort/black in one fast binary |
