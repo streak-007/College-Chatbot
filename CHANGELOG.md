@@ -8,6 +8,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Added
+- Stage 7 Admin console (API, static UI, auth, validation, E2E):
+  - `jcetbot/security/auth.py` (Supabase Auth password grant + get-user verification, `app_metadata.role == "admin"`, `<= 60 s` token-hash cache, `@admin_required` deny-by-default, 5/15m login rate limit fail-closed).
+  - `jcetbot/core/kb_validation.py` and `jcetbot/api/admin.py` (`/api/admin/{login,faqs,faqs/<slug>,unanswered,feedback,reindex,export,preview}`, schema + grounding + provenance + transition checks, archive-only delete, KB cache invalidation, `admin_audit` logging).
+  - `public/admin/{index.html,admin.css,admin.js}` (memory-only token, `textContent` only, no inline JS/CSS, `noindex`) and `public/robots.txt`, plus `/admin/` local static route in `app.py`.
+  - `docs/api.md` (admin section), `docs/user-manual.md`, `tests/unit/test_{auth,kb_validation,admin}.py`, `tests/e2e/test_admin_ui.py` (Playwright + axe-core), and `tests/live/test_admin_live.py` (`S7-13`).
 - Stage 6 hybrid router, calibration, grounding report, and chaos tests:
   - Full `jcetbot/core/router.py` (`decide_hybrid`, `is_compound`, Part 3.4 decision table) wired into `jcetbot/api/chat.py` and `app.py` with `BudgetGuard`, `CircuitBreaker`, grounding fallback to curated FAQ, `degraded` flag, and structured JSON logging.
   - `scripts/record_embeddings.py` (offline unit-tested; live recording pending H-4/H-6).

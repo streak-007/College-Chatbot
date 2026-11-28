@@ -20,7 +20,7 @@
 | R-03.3 | RLS enabled, no anon policies, Security Advisor | No (Stage 4+) | — | N-A |
 | R-03.4 | Validate all external input | Yes (`validation.py`, `test_validation.py`) | `jcetbot/security/validation.py`, `tests/unit/test_validation.py` | PASS |
 | R-03.5 | Frontend: `textContent`, no inline JS/CSS/CDNs, CSP | Yes (`check_rules.py`) | `public/index.html`, `jcetbot/security/headers.py` | PASS |
-| R-03.6 | Admin endpoints deny-by-default + meta-test | No (Stage 7+) | — | N-A |
+| R-03.6 | Admin endpoints deny-by-default + meta-test | Yes (`test_admin_url_map_meta_test`, Stage 7) | `jcetbot/security/auth.py`, `tests/unit/test_admin.py` | PASS |
 | R-03.7 | PII redaction, HMAC-SHA256 IPs, <= 30d retention | No (Stage 2/4+) | `jcetbot/core/redact.py`, `tests/unit/test_redact.py` | PASS |
 | R-03.8 | PostgREST filters/RPC only, no SQL string building | Yes (`supabase_rest.py`, `test_supabase_rest.py`) | `jcetbot/store/supabase_rest.py` | PASS |
 | R-03.9 | Exact `==` pins + ADR + `docs/dependencies.md` + `pip-audit` | Yes (`check_rules.py`, `verify.py`) | `requirements.txt`, `requirements-dev.txt`, `docs/dependencies.md` | PASS |

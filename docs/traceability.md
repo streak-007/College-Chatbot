@@ -10,7 +10,7 @@
 | FR-06 | 4 | `tests/unit/test_chaos_hybrid.py::test_grounding_validator_failure_falls_back_to_curated`<br>`tests/unit/test_logs_repo.py::test_logs_repo_feedback_redacts_and_purges_by_retention` |
 | FR-07 | 5, 6 | `tests/unit/test_grounding.py::test_validate_composer_output_table`<br>`tests/unit/test_semantic.py::test_combine_scores_math_edges_and_tie_break` |
 | FR-08 | 6 | `tests/unit/test_chat.py::test_chat_degraded_true_when_supabase_unavailable`<br>`tests/unit/test_faq_repo.py::test_faq_repo_cache_ttl_and_degraded_fallback` |
-| FR-09 | 7 | _Pending_ |
+| FR-09 | 7 | `tests/e2e/test_admin_ui.py::test_admin_e2e_login_edit_chat_storage_and_axe`<br>`tests/live/test_admin_live.py::test_live_supabase_admin_login_and_non_admin_denied`<br>`tests/unit/test_admin.py::test_admin_authz_matrix`<br>`tests/unit/test_admin.py::test_admin_login_audit_validation_archive_cache_preview_reindex`<br>`tests/unit/test_auth.py::test_auth_login_and_token_cache`<br>`tests/unit/test_kb_validation.py::test_validate_faq_write_accepts_grounded_and_rejects_hallucinated`<br>`tests/unit/test_kb_validation.py::test_validate_faq_write_provenance_and_transitions` |
 | FR-10 | 1, 4 | `tests/unit/test_lexical.py::test_non_approved_faqs_never_returned`<br>`tests/unit/test_validate_kb.py::test_grounding_fails_on_ungrounded_phone_number`<br>`tests/unit/test_validate_kb.py::test_approved_entry_without_provenance_fails` |
 | FR-11 | 0, 4 | `tests/unit/test_health.py::test_health_returns_200_with_exact_keys`<br>`tests/unit/test_health.py::test_health_never_exposes_env_secrets`<br>`tests/unit/test_health.py::test_health_db_ok_and_degraded_without_leaking_url` |
 | FR-12 | 4, 9 | `tests/unit/test_cron.py::test_cron_daily_auth_and_purge` |
@@ -18,10 +18,10 @@
 | FR-14 | 3 | `tests/e2e/test_chat_ui.py::test_chat_ui_flow_and_mobile_viewport` |
 | NFR-01 | 8, 9 | `tests/unit/test_chaos_hybrid.py::test_local_p95_latency_under_800ms` |
 | NFR-02 | 6, 9 | `tests/unit/test_chaos_hybrid.py::test_flags_budget_breaker_force_lexical_only`<br>`tests/unit/test_chaos_hybrid.py::test_chaos_gemini_failures_degrade_gracefully`<br>`tests/unit/test_chaos_hybrid.py::test_chaos_supabase_down_and_both_down`<br>`tests/unit/test_chaos_hybrid.py::test_chaos_missing_snapshot_returns_503` |
-| NFR-03 | 3, 7, 8 | `tests/integration/test_db_live.py::test_live_rls_blocks_publishable_key_and_allows_secret_key`<br>`tests/unit/test_chat.py::test_chat_xss_and_static_security_headers`<br>`tests/unit/test_headers.py::test_security_headers_present_on_all_responses` |
+| NFR-03 | 3, 7, 8 | `tests/e2e/test_admin_ui.py::test_admin_e2e_login_edit_chat_storage_and_axe`<br>`tests/integration/test_db_live.py::test_live_rls_blocks_publishable_key_and_allows_secret_key`<br>`tests/live/test_admin_live.py::test_live_supabase_admin_login_and_non_admin_denied`<br>`tests/unit/test_admin.py::test_admin_url_map_meta_test`<br>`tests/unit/test_admin.py::test_admin_authz_matrix`<br>`tests/unit/test_admin.py::test_admin_ui_passes_check_rules_no_inline_js_or_css`<br>`tests/unit/test_auth.py::test_auth_login_and_token_cache`<br>`tests/unit/test_auth.py::test_auth_rejects_bad_creds_and_non_admin`<br>`tests/unit/test_auth.py::test_login_rate_limit_5_per_15m_and_fail_closed`<br>`tests/unit/test_chat.py::test_chat_xss_and_static_security_headers`<br>`tests/unit/test_headers.py::test_security_headers_present_on_all_responses` |
 | NFR-04 | 4, 8 | `tests/unit/test_cron.py::test_cron_daily_auth_and_purge`<br>`tests/unit/test_logs_repo.py::test_logs_repo_redacts_pii_and_hashes_ip` |
 | NFR-05 | 6 | `tests/unit/test_eval_retrieval.py::test_thresholds_json_has_provenance`<br>`tests/unit/test_grounding.py::test_validate_composer_output_table`<br>`tests/unit/test_prompts.py::test_prompt_builder_isolates_user_question_and_blocks_malicious_outputs` |
-| NFR-06 | 3, 8 | `tests/e2e/test_chat_ui.py::test_chat_ui_axe_accessibility` |
+| NFR-06 | 3, 8 | `tests/e2e/test_admin_ui.py::test_admin_e2e_login_edit_chat_storage_and_axe`<br>`tests/e2e/test_chat_ui.py::test_chat_ui_axe_accessibility` |
 | NFR-07 | 5, 9 | `tests/unit/test_budget.py::test_budget_guard_caps_and_fails_closed` |
 | NFR-08 | all | `tests/unit/test_trace_matrix.py::test_trace_matrix_passes_and_fails_on_fixtures` |
 | NFR-09 | 8 | _Pending_ |

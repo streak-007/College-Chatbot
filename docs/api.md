@@ -72,7 +72,25 @@ Requires `Authorization: Bearer <CRON_SECRET>` (constant-time compare; `401` oth
 ## Error Contract (`4xx` / `5xx`)
 ```json
 {
-  "error": {"code": "invalid_input|payload_too_large|unsupported_media_type|rate_limited|server_error|unavailable", "message": "human-readable"},
+  "error": {"code": "invalid_input|payload_too_large|unsupported_media_type|rate_limited|unauthorized|forbidden|not_found|validation_error|conflict|server_error|unavailable", "message": "human-readable"},
   "request_id": "uuid"
 }
 ```
+
+## Admin Console Endpoints (`/api/admin/*`)
+
+All `/api/admin/*` endpoints except `POST /api/admin/login` require `Authorization: Bearer <jwt>` verified against Supabase Auth with `app_metadata.role == "admin"` (`@admin_required`, deny-by-default: `401` if missing/invalid/expired, `403` if non-admin).
+
+| Endpoint | Method | Notes |
+|---|---|---|
+| `/api/admin/login` | POST | `{email, password}` -> `{access_token, token_type, expires_in, email}`; rate-limited 5 / 15 min per IP hash (fail closed); generic `"invalid credentials"` on failure |
+| `/api/admin/faqs` | GET | Optional `?status=` and `?q=` filters |
+| `/api/admin/faqs` | POST | Validates `data/schema/faq.schema.json`, provenance, and fact grounding (`422` on error); invalidates KB cache; writes `admin_audit` |
+| `/api/admin/faqs/<slug>` | GET | Fetch single FAQ (`404` if missing) |
+| `/api/admin/faqs/<slug>` | PUT | Validates schema, status transition (`draft -> needs_review -> approved -> archived`), provenance, and grounding (`422` on error); invalidates cache; writes `admin_audit` |
+| `/api/admin/faqs/<slug>` | DELETE | Archives FAQ (`status="archived"`), never hard-deletes; invalidates cache; writes `admin_audit` |
+| `/api/admin/unanswered` | GET | Lists top rows from `unanswered_queries` |
+| `/api/admin/feedback` | GET | Lists recent `feedback` rows |
+| `/api/admin/reindex` | POST | Re-embeds approved FAQs when `GEMINI_EMBEDDINGS_ENABLED=true` and budget allows; otherwise `409` |
+| `/api/admin/export` | GET | Exports all FAQs as JSON |
+| `/api/admin/preview?q=` | GET | Runs lexical/hybrid router without logging to `chat_logs` or calling LLM |
