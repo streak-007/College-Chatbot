@@ -237,7 +237,7 @@ def test_s8_06_load_smoke_no_5xx_and_429_under_flood() -> None:
     coro = load_smoke.run_load_smoke(
         "http://testserver",
         concurrency=4,
-        duration_s=1.2,
+        duration_s=2.0,
         transport=_AsyncWSGITransport(app),
     )
     with concurrent.futures.ThreadPoolExecutor(max_workers=1) as pool:

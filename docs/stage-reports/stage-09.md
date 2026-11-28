@@ -41,7 +41,7 @@ See `docs/rules-checklist.md` (R-03.11, R-07.5, R-09.3 PASS).
 - No new ADRs in Stage 9.
 
 ## 8. Defects found and fixed
-- None.
+- `F9-01` (Stage 9 review): Increased `duration_s` from `1.2` to `2.0` in `tests/unit/test_hardening.py::test_s8_06_load_smoke_no_5xx_and_429_under_flood` so `summary.total > 15` is deterministic under `--cov` + CPU load.
 
 ## 9. Known issues / UNVERIFIED items
 - Live Vercel/Supabase production deployment, `smoke.py` against live URLs (`A9-2`..`A9-5`), `vercel build` (`H-2`), and hybrid `eval_test_gate` (`H-4/H-6`) are `NOT RUN`.
