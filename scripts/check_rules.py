@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import ast
+import hashlib
 import re
 import subprocess
 import sys
@@ -148,6 +149,20 @@ def _check_tracked_env(root: Path, errors: list[str]) -> None:
         pass
 
 
+def _check_golden_checksum(root: Path, errors: list[str]) -> None:
+    test_jsonl = root / "data" / "golden" / "test.jsonl"
+    test_sha = root / "data" / "golden" / "test.sha256"
+    if not test_jsonl.exists() and not test_sha.exists():
+        return
+    if not test_jsonl.exists() or not test_sha.exists():
+        errors.append("R-06.5: both data/golden/test.jsonl and test.sha256 must exist")
+        return
+    actual = hashlib.sha256(test_jsonl.read_bytes()).hexdigest()
+    expected = test_sha.read_text(encoding="utf-8").strip()
+    if actual != expected:
+        errors.append(f"R-06.5: test.jsonl sha256 {actual} != {expected}")
+
+
 def check_all(root: Path | None = None) -> list[str]:
     """Run all automated rule checks under root and return error strings."""
     repo_root = root or Path(".")
@@ -157,6 +172,7 @@ def check_all(root: Path | None = None) -> list[str]:
     _check_public(repo_root, errors)
     _check_docs_and_pointers(repo_root, errors)
     _check_unit_test_presence(repo_root, errors)
+    _check_golden_checksum(repo_root, errors)
 
     for folder in ("jcetbot", "scripts"):
         target = repo_root / folder
