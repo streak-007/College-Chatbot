@@ -23,7 +23,8 @@ node_modules/
 playwright-report/
 test-results/
 
-# Logs and OS
+# Logs, backups, and OS
 *.log
+backups/
 .DS_Store
 Thumbs.db

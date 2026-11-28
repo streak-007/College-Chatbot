@@ -10,8 +10,8 @@ class ConfigError(ValueError):
     """Raised when environment configuration is invalid or incomplete."""
 
 
-_TRUE_VALUES = frozenset({"1", "true", "yes", "on"})
-_FALSE_VALUES = frozenset({"0", "false", "no", "off"})
+_TRUE_VALUES = frozenset({"true"})
+_FALSE_VALUES = frozenset({"false"})
 
 
 def _parse_bool(name: str, raw: str | None, default: bool) -> bool:
@@ -62,6 +62,9 @@ class Settings:
     gemini_gen_model: str = ""
     gemini_daily_budget: int = 150
     rate_limit_per_min: int = 20
+    kb_cache_ttl_seconds: int = 300
+    log_retention_days: int = 30
+    thresholds_file: str = "data/thresholds.json"
     ip_hash_salt: str = field(default="", repr=False)
     cron_secret: str = field(default="", repr=False)
 
@@ -98,6 +101,15 @@ def load_settings() -> Settings:
     rate_limit_per_min = _parse_int(
         "RATE_LIMIT_PER_MIN", os.environ.get("RATE_LIMIT_PER_MIN"), 20, min_value=1
     )
+    kb_cache_ttl_seconds = _parse_int(
+        "KB_CACHE_TTL_SECONDS", os.environ.get("KB_CACHE_TTL_SECONDS"), 300, min_value=0
+    )
+    log_retention_days = _parse_int(
+        "LOG_RETENTION_DAYS", os.environ.get("LOG_RETENTION_DAYS"), 30, min_value=1
+    )
+    thresholds_file = (
+        os.environ.get("THRESHOLDS_FILE", "data/thresholds.json").strip() or "data/thresholds.json"
+    )
 
     if gemini_embeddings_enabled and (not gemini_api_key or not gemini_embed_model):
         raise ConfigError(
@@ -122,6 +134,9 @@ def load_settings() -> Settings:
         gemini_gen_model=gemini_gen_model,
         gemini_daily_budget=gemini_daily_budget,
         rate_limit_per_min=rate_limit_per_min,
+        kb_cache_ttl_seconds=kb_cache_ttl_seconds,
+        log_retention_days=log_retention_days,
+        thresholds_file=thresholds_file,
         ip_hash_salt=os.environ.get("IP_HASH_SALT", "").strip(),
         cron_secret=os.environ.get("CRON_SECRET", "").strip(),
     )
