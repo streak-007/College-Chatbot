@@ -9,6 +9,7 @@
 | `Flask` | `3.1.3` | WSGI web framework & Vercel zero-config runtime | `BSD-3-Clause` | Routing, JSON responses, error handling, and WSGI lifecycle are far cleaner and safer than `http.server` |
 | `httpx` | `0.29.0` | Thin REST client for Supabase PostgREST/RPC/Auth (ADR-0002) | `BSD-3-Clause` | Clean timeouts, `MockTransport` for offline tests, and explicit `apikey` header control |
 | `google-genai` | `3.6.1` | Flag-gated Gemini embeddings & grounded composer (ADR-0007) | `Apache-2.0` | Official Google GenAI SDK with `EmbedContentConfig` (`output_dimensionality`) & structured JSON `GenerateContentConfig` |
+| `jsonschema` | `4.26.0` | Runtime FAQ schema validation in Admin API (`jcetbot/core/kb_validation.py`) | `MIT` | Draft-2020-12 schema validation is not in stdlib |
 
 ## Development Dependencies (`requirements-dev.txt`)
 
