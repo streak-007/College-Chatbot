@@ -1,0 +1,36 @@
+{
+  "tau_direct": 0.32,
+  "tau_suggest": 0.12,
+  "delta": 0.02,
+  "lambda_weight": 0.5,
+  "provenance": {
+    "date": "2026-11-28",
+    "split": "dev",
+    "golden_sha256": "826f0a8f45fc6e2b88b12936689268b4998f0046ac3ff2851adb107176f4b992",
+    "git_sha": "c1bf9d3",
+    "grid": {
+      "lambda_weight": [
+        0.5,
+        0.6,
+        0.7
+      ],
+      "tau_direct": [
+        0.22,
+        0.25,
+        0.28,
+        0.32,
+        0.36
+      ],
+      "tau_suggest": [
+        0.12,
+        0.15,
+        0.18
+      ],
+      "delta": [
+        0.02,
+        0.04,
+        0.06
+      ]
+    }
+  }
+}
