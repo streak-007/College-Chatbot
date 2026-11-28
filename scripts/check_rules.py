@@ -135,7 +135,7 @@ def _check_unit_test_presence(root: Path, errors: list[str]) -> None:
 
 def _check_tracked_env(root: Path, errors: list[str]) -> None:
     try:
-        res = subprocess.run(  # noqa: S603
+        res = subprocess.run(
             ["git", "ls-files", ".env"],  # noqa: S607
             cwd=root,
             capture_output=True,

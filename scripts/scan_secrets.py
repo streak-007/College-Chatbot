@@ -51,7 +51,7 @@ def scan_text(text: str, filename: str) -> list[str]:
 
 def _tracked_files(root: Path) -> list[Path]:
     try:
-        res = subprocess.run(  # noqa: S603
+        res = subprocess.run(
             ["git", "ls-files", "-z"],  # noqa: S607
             cwd=root,
             capture_output=True,
