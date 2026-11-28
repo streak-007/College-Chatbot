@@ -1,14 +1,14 @@
-# Stage 02 Retrieval Evaluation (`dev` split)
+# Stage 02/06 Retrieval Evaluation (`dev` split, `lexical`)
 
 ## Summary
 | Metric | Value | Gate |
 |---|---|---|
-| In-scope Top-1 | 92.86% (42 items) | >= 80.00% |
-| In-scope Top-3 | 100.00% (42 items) | >= 92.00% |
-| OOS false-answer | 0.00% (5 items) | <= 10.00% |
-| Query p95 latency | 3.23 ms | — |
+| In-scope Top-1 | 92.86% (42 items) | >= 80% |
+| In-scope Top-3 | 100.00% (42 items) | >= 92% |
+| OOS false-answer | 0.00% (5 items) | <= 10% |
+| Query p95 latency | 3.80 ms | — |
 
-Thresholds: `lambda=0.5`, `tau_direct=0.32`, `tau_suggest=0.12`, `delta=0.02`.
+Thresholds: `lambda=0.5`, `alpha=0.6`, `tau_direct=0.32`, `tau_sem=0.45`, `tau_suggest=0.12`, `delta=0.02`.
 
 ## Per-Type Breakdown
 | Type | Pass | Total | Rate |

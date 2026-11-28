@@ -8,6 +8,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Added
+- Stage 6 hybrid router, calibration, grounding report, and chaos tests:
+  - Full `jcetbot/core/router.py` (`decide_hybrid`, `is_compound`, Part 3.4 decision table) wired into `jcetbot/api/chat.py` and `app.py` with `BudgetGuard`, `CircuitBreaker`, grounding fallback to curated FAQ, `degraded` flag, and structured JSON logging.
+  - `scripts/record_embeddings.py` (offline unit-tested; live recording pending H-4/H-6).
+  - Extended `scripts/eval_retrieval.py` (`--variant lexical|hybrid`, `--fixtures`, `--tune` dev-only, `--split test --gate` -> `docs/eval/final-test.md` + `docs/eval/test-runs.log`) and `scripts/eval_grounding.py` (`--grounding-report` -> `docs/eval/grounding.md` over 32 cases in `data/golden/composer_cases.jsonl`).
+  - `docs/sdd.md`, Stage 6 tests (`S6-01`..`S6-11`) in `tests/unit/test_{router,record_embeddings,eval_retrieval,chaos_hybrid}.py`, and `eval_test_gate` in `scripts/verify.py`.
 - Stage 5 flag-gated Gemini adapter, embeddings, budget guard, and grounding validator:
   - `google-genai==3.6.1` pinned in `requirements.txt` and `requirements-dev.txt` (`docs/dependencies.md`, ADR `0007-google-genai-sdk.md`, 39.75 MB).
   - `jcetbot/llm/{base,gemini,prompts,budget}.py` (`NullProvider`, `GeminiAdapter` with <=8s timeout, <=2 retries, fallback chain, `CircuitBreaker`, `BudgetGuard` failing closed, Appendix D prompts).

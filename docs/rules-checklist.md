@@ -26,7 +26,7 @@
 | R-03.9 | Exact `==` pins + ADR + `docs/dependencies.md` + `pip-audit` | Yes (`check_rules.py`, `verify.py`) | `requirements.txt`, `requirements-dev.txt`, `docs/dependencies.md` | PASS |
 | R-03.10 | Rate limits, budget guards, fail-closed LLM / fail-open Q&A | Yes (`budget.py`, `ratelimit.py`) | `jcetbot/llm/budget.py`, `tests/unit/test_budget.py` | PASS |
 | R-03.11 | No agent may enable Gemini in production | No | `.env.example`, `jcetbot/config.py` | PASS |
-| R-04.1 | Answer only from approved KB / grounded composer | No (Stage 2/5) | `jcetbot/core/lexical.py`, `tests/unit/test_lexical.py` | PASS |
+| R-04.1 | Answer only from approved KB / grounded composer | No (Stage 2/5/6) | `jcetbot/core/lexical.py`, `jcetbot/core/grounding.py`, `docs/eval/grounding.md` | PASS |
 | R-04.2 | Provenance + cited facts IDs validated | Yes (`validate_kb.py`, Stage 1+) | `scripts/validate_kb.py`, `tests/unit/test_validate_kb.py` | PASS |
 | R-04.3 | Unknown => honest fallback with verified contacts | No (Stage 2+) | `jcetbot/core/router.py`, `tests/unit/test_router.py` | PASS |
 | R-04.4 | Copy contacts/URLs/numbers only from `facts.json` | No (Stage 1+) | `data/facts.json`, `data/faq_seed.json` | PASS |
