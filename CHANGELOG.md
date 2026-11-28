@@ -8,6 +8,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [1.0.0] - 2026-11-28
 
 ### Added
+- Stage 10 Documentation & submission pack:
+  - Final `README.md` (architecture mermaid diagram, quick start, config, test commands, limitations, links).
+  - `docs/report/00-frontmatter-abstract.md`..`10-appendices.md` (with marked `[PLACEHOLDER: ...]` items for H-9 and all metrics traced to `docs/eval/` and `docs/test-report.md`).
+  - `docs/viva.md` (25 Q&As), `docs/demo-script.md` (8-min flow + offline fallback), `docs/presentation-outline.md` (12 slides), `docs/index.md`.
+  - `scripts/check_docs.py` (wired into `scripts/verify.py` for Stage 10) and `tests/unit/test_check_docs.py` (`S10-01`..`S10-04`).
 - Stage 9 Release preparation & post-deploy verification:
   - `docs/deployment.md` (environments, 24-var Appendix C matrix, step-by-step release, prod seed command, cron & `curl -I` checks, Vercel dashboard checklist).
   - `docs/runbook.md` (incidents, key rotation incl. `IP_HASH_SALT` note, rollback, dependency updates, monthly KB review, quarterly quota re-check).

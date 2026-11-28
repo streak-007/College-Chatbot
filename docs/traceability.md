@@ -25,4 +25,4 @@
 | NFR-07 | 5, 9 | `tests/unit/test_budget.py::test_budget_guard_caps_and_fails_closed`<br>`tests/unit/test_smoke.py::test_s9_03_no_gemini_flag_true_in_committed_env_or_docs` |
 | NFR-08 | all | `tests/unit/test_hardening.py::test_s8_05_traceability_all_requirements_covered`<br>`tests/unit/test_smoke.py::test_s9_02_deployment_env_var_parity`<br>`tests/unit/test_trace_matrix.py::test_trace_matrix_passes_and_fails_on_fixtures` |
 | NFR-09 | 8 | `tests/unit/test_hardening.py::test_s8_07_privacy_notice_in_ui_and_docs_present` |
-| NFR-10 | 10 | `tests/unit/test_hardening.py::test_s8_05_traceability_all_requirements_covered` |
+| NFR-10 | 10 | `tests/unit/test_check_docs.py::test_s10_01_no_broken_relative_links`<br>`tests/unit/test_check_docs.py::test_s10_02_required_docs_exist`<br>`tests/unit/test_check_docs.py::test_s10_03_report_metrics_trace_to_eval_or_test_report`<br>`tests/unit/test_check_docs.py::test_s10_04_placeholders_listed_for_human_h9`<br>`tests/unit/test_hardening.py::test_s8_05_traceability_all_requirements_covered` |

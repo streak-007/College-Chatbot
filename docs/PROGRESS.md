@@ -1,9 +1,9 @@
 # Project Progress — JCET Hubballi FAQ Chatbot
 
 ## Current State
-- **Current Stage:** `9` (Release preparation — offline/fake-server smoke & release docs verified; live deploy/smoke pending H-2/H-3/H-5/H-8)
-- **Branch:** `stage/09-release`
-- **Next Action:** Complete §9.1 cross-model review on `stage/09-release`; human completes H-2/H-3/H-5/H-8, runs `scripts/seed_faqs.py` & `scripts/smoke.py` on preview/prod, verifies 1 cron in Vercel, rehearses rollback on preview, and merges/tags `v1.0.0`.
+- **Current Stage:** `10` (Documentation & submission pack — all Stages 0–10 implemented and verified offline; human H-1..H-9 pending)
+- **Branch:** `stage/10-docs-report`
+- **Next Action:** Complete §9.1 cross-model review on `stage/10-docs-report`; human fills `[PLACEHOLDER: ...]` items in `docs/report/00-frontmatter-abstract.md` (H-9) and completes live deployment/KB/Gemini tasks (H-2..H-8).
 - **Open Questions:**
   - Confirm MIT License copyright holder (`JCET Hubballi FAQ Chatbot Team`) in `LICENSE` (A-01).
   - Human tasks pending: H-1, H-2, H-3 (`jcet-faq-dev`), H-4 & H-6 (Gate G1 / `GEMINI_API_KEY`), H-5, H-8.
@@ -22,6 +22,6 @@
 | 6 | Hybrid router + calibration + chaos tests | DONE | `stage/06-hybrid-router` | Passed §9.1 review (`05423da`); lexical-only verified; hybrid test gate pending H-4/H-6 |
 | 7 | Admin console | DONE | `stage/07-admin` | Passed §9.1 review (`f941d55`); offline + Playwright/axe E2E verified; `--live` pending H-3 |
 | 8 | Hardening & QA | DONE | `stage/08-hardening` | Passed §9.1 review (`cbeae4b`); offline + E2E + `trace_matrix --all` verified |
-| 9 | Deploy & release | IN REVIEW | `stage/09-release` | `deployment.md`, `runbook.md`, `release-checklist.md`, `smoke.py`, `S9-01`..`S9-04`, `CHANGELOG 1.0.0`; live deploy/smoke pending H-2/H-3/H-5/H-8 |
-| 10 | Documentation & submission pack | TODO | — | — |
+| 9 | Deploy & release | DONE | `stage/09-release` | Passed §9.1 review (`25374ca`); release docs, `smoke.py`, `S9-01`..`S9-04`; live deploy pending H-2/H-3/H-5/H-8 |
+| 10 | Documentation & submission pack | DONE | `stage/10-docs-report` | Final `README.md`, `docs/report/*`, `viva.md`, `demo-script.md`, `presentation-outline.md`, `index.md`, `check_docs.py`, `S10-01`..`S10-04` |
 | E1 | (Optional) Kannada/Hinglish | TODO | — | — |
