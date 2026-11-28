@@ -15,6 +15,9 @@ from jcetbot.config import Settings, load_settings
 from jcetbot.core.normalize import load_synonyms
 from jcetbot.core.router import load_thresholds
 from jcetbot.errors import register_error_handlers
+from jcetbot.llm.base import EmbeddingProvider, NullProvider, TextComposer
+from jcetbot.llm.budget import BudgetGuard
+from jcetbot.llm.gemini import CircuitBreaker, GeminiAdapter, GeminiConfig
 from jcetbot.logging_setup import configure_logging
 from jcetbot.security.headers import register_security_headers
 from jcetbot.security.ratelimit import SlidingWindowRateLimiter
@@ -47,6 +50,30 @@ def create_app(
     if client is None and resolved.supabase_url and resolved.supabase_secret_key:
         client = SupabaseRestClient(resolved.supabase_url, resolved.supabase_secret_key)
 
+    counters = CountersRepository(client)
+    breaker = CircuitBreaker(
+        failure_threshold=resolved.gemini_breaker_failures,
+        reset_seconds=float(resolved.gemini_breaker_seconds),
+    )
+
+    embedder: EmbeddingProvider = NullProvider()
+    composer: TextComposer = NullProvider()
+    if resolved.gemini_embeddings_enabled or resolved.gemini_generation_enabled:
+        adapter = GeminiAdapter(
+            GeminiConfig(
+                api_key=resolved.gemini_api_key,
+                embedding_model=resolved.gemini_embedding_model,
+                embedding_dim=resolved.gemini_embedding_dim,
+                generation_models=resolved.gemini_generation_models,
+                timeout_seconds=float(resolved.gemini_timeout_seconds),
+            ),
+            breaker=breaker,
+        )
+        if resolved.gemini_embeddings_enabled:
+            embedder = adapter
+        if resolved.gemini_generation_enabled:
+            composer = adapter
+
     flask_app.config["SUPABASE_CLIENT"] = client
     flask_app.config["FAQ_REPO"] = FaqRepository(
         client,
@@ -54,7 +81,15 @@ def create_app(
         snapshot_path=snapshot_path,
     )
     flask_app.config["LOGS_REPO"] = LogsRepository(client, ip_hash_salt=resolved.ip_hash_salt)
-    flask_app.config["COUNTERS_REPO"] = CountersRepository(client)
+    flask_app.config["COUNTERS_REPO"] = counters
+    flask_app.config["GEMINI_BREAKER"] = breaker
+    flask_app.config["BUDGET_GUARD"] = BudgetGuard(
+        counters,
+        per_ip_daily=resolved.gemini_per_ip_daily,
+        global_daily=resolved.gemini_daily_budget,
+    )
+    flask_app.config["EMBEDDER"] = embedder
+    flask_app.config["COMPOSER"] = composer
     flask_app.config["SYNONYMS"] = load_synonyms()
     flask_app.config["THRESHOLDS"] = load_thresholds(Path(resolved.thresholds_file))
 
