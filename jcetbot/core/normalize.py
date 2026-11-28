@@ -25,6 +25,8 @@ def load_synonyms(path: Path | None = None) -> dict[str, tuple[str, ...]]:
 
 
 def _strip_control_chars(text: str) -> str:
+    if text.isprintable():
+        return text
     return "".join(" " if unicodedata.category(ch).startswith("C") else ch for ch in text)
 
 

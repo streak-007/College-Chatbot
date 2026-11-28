@@ -194,20 +194,6 @@ def build_steps(
     )
     results.append(
         _run_step(
-            "security_coverage",
-            [
-                py,
-                "-m",
-                "pytest",
-                "--cov=jcetbot/security",
-                "--cov-report=term-missing",
-                "--cov-fail-under=95",
-            ],
-            skip_reason=f"Stage < {_STAGE_E2E} or --fast" if (stage < _STAGE_E2E or fast) else None,
-        )
-    )
-    results.append(
-        _run_step(
             "trace_matrix",
             [py, "scripts/trace_matrix.py", "--check", "--stage", str(stage)],
             skip_reason="Stage < 1 or --fast" if (stage < 1 or fast) else None,

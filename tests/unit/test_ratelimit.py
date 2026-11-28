@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import pytest
 from flask import Flask, request
 
 from jcetbot.security.ratelimit import SlidingWindowRateLimiter, extract_client_ip, hash_ip
@@ -42,3 +43,8 @@ def test_extract_client_ip_and_hash_ip() -> None:
     digest = hash_ip("203.0.113.5", "my-salt")
     assert len(digest) == 64
     assert digest != "203.0.113.5"
+
+    with pytest.raises(ValueError, match="limit"):
+        SlidingWindowRateLimiter(limit=0)
+    with pytest.raises(ValueError, match="window_seconds"):
+        SlidingWindowRateLimiter(window_seconds=0)

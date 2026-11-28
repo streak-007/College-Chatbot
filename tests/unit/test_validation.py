@@ -33,6 +33,23 @@ def test_validate_chat_request_errors() -> None:
             validate_chat_request(request)
         assert exc.value.status_code == 413
 
+    for bad_raw in ("{not-json", '["a list"]'):
+        with app.test_request_context(
+            "/", method="POST", data=bad_raw, content_type="application/json"
+        ):
+            with pytest.raises(AppError) as exc:
+                validate_chat_request(request)
+            assert exc.value.status_code == 400
+
+    with app.test_request_context(
+        "/",
+        method="POST",
+        data=json.dumps({"question": "valid?", "session_id": "sess_123"}),
+        content_type="application/json",
+    ):
+        parsed = validate_chat_request(request)
+        assert parsed.session_id == "sess_123"
+
     for bad_payload in (
         {},
         {"question": 123},
@@ -66,9 +83,11 @@ def test_validate_feedback_request_valid_and_invalid() -> None:
         assert fb.comment == "Helpful"
 
     for bad in (
+        {"request_id": 123, "rating": 1},
         {"request_id": "not-uuid", "rating": 1},
         {"request_id": rid, "rating": 5},
         {"request_id": rid, "rating": True},
+        {"request_id": rid, "rating": -1, "comment": 123},
         {"request_id": rid, "rating": -1, "comment": "a" * 301},
     ):
         with app.test_request_context(
