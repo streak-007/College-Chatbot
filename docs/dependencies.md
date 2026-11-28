@@ -21,3 +21,4 @@
 | `pip-audit` | `2.10.1` | Dependency vulnerability scanner | `Apache-2.0` | Checks pinned dependencies against PyPA/OSV advisories |
 | `pre-commit` | `4.7.0` | Git hook manager for pre-commit and commit-msg | `MIT` | Standardizes local hook execution |
 | `jsonschema` | `4.26.0` | JSON Schema validation (used for KB/data in Stage 1+) | `MIT` | Draft-2020-12 schema validation is not in stdlib |
+| `types-jsonschema` | `4.26.0.20261006` | Mypy type stubs for `jsonschema` | `Apache-2.0` | Required by `mypy --strict` (`ignore_missing_imports = false`) |
