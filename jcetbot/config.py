@@ -61,6 +61,7 @@ class Settings:
     gemini_embed_model: str = ""
     gemini_gen_model: str = ""
     gemini_daily_budget: int = 150
+    rate_limit_per_min: int = 20
     ip_hash_salt: str = field(default="", repr=False)
     cron_secret: str = field(default="", repr=False)
 
@@ -94,6 +95,9 @@ def load_settings() -> Settings:
     gemini_daily_budget = _parse_int(
         "GEMINI_DAILY_BUDGET", os.environ.get("GEMINI_DAILY_BUDGET"), 150, min_value=0
     )
+    rate_limit_per_min = _parse_int(
+        "RATE_LIMIT_PER_MIN", os.environ.get("RATE_LIMIT_PER_MIN"), 20, min_value=1
+    )
 
     if gemini_embeddings_enabled and (not gemini_api_key or not gemini_embed_model):
         raise ConfigError(
@@ -117,6 +121,7 @@ def load_settings() -> Settings:
         gemini_embed_model=gemini_embed_model,
         gemini_gen_model=gemini_gen_model,
         gemini_daily_budget=gemini_daily_budget,
+        rate_limit_per_min=rate_limit_per_min,
         ip_hash_salt=os.environ.get("IP_HASH_SALT", "").strip(),
         cron_secret=os.environ.get("CRON_SECRET", "").strip(),
     )
