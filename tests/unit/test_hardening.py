@@ -3,18 +3,18 @@
 from __future__ import annotations
 
 import asyncio
+import concurrent.futures
 import json
 import logging
 import random
-import threading
 import uuid
 from collections.abc import Mapping
 from dataclasses import replace
 from pathlib import Path
 from typing import Any
 
+import httpx
 import pytest
-from werkzeug.serving import make_server
 
 from app import create_app
 from jcetbot.config import Settings, load_settings
@@ -206,24 +206,40 @@ def test_s8_05_traceability_all_requirements_covered() -> None:
     assert missing == [], f"Missing requirements: {missing}"
 
 
+class _AsyncWSGITransport(httpx.AsyncBaseTransport):
+    def __init__(self, app: Any) -> None:
+        self._sync = httpx.WSGITransport(app=app)
+
+    async def handle_async_request(self, request: httpx.Request) -> httpx.Response:
+        def _call() -> tuple[int, httpx.Headers, bytes]:
+            req = httpx.Request(
+                method=request.method,
+                url=request.url,
+                headers=request.headers,
+                content=request.read(),
+            )
+            resp = self._sync.handle_request(req)
+            try:
+                return resp.status_code, resp.headers, resp.read()
+            finally:
+                resp.close()
+
+        status, headers, body = await asyncio.to_thread(_call)
+        return httpx.Response(status_code=status, headers=headers, content=body)
+
+
 @pytest.mark.req("NFR-01")
 def test_s8_06_load_smoke_no_5xx_and_429_under_flood() -> None:
-    """S8-06: Local async load smoke finishes with 0 5xx and triggers 429 under flood."""
+    """S8-06: Async load smoke finishes with 0 5xx and triggers 429 under flood."""
     app = create_app(Settings(app_env="test", rate_limit_per_min=15))
-    server = make_server("127.0.0.1", 0, app, threaded=True)
-    thread = threading.Thread(target=server.serve_forever, daemon=True)
-    thread.start()
-    try:
-        summary = asyncio.run(
-            load_smoke.run_load_smoke(
-                f"http://127.0.0.1:{server.server_port}",
-                concurrency=2,
-                duration_s=1.0,
-            )
-        )
-    finally:
-        server.shutdown()
-        thread.join(timeout=5)
+    coro = load_smoke.run_load_smoke(
+        "http://testserver",
+        concurrency=4,
+        duration_s=0.6,
+        transport=_AsyncWSGITransport(app),
+    )
+    with concurrent.futures.ThreadPoolExecutor(max_workers=1) as pool:
+        summary = pool.submit(asyncio.run, coro).result(timeout=15)
 
     assert summary.total > 15
     assert summary.server_5xx == 0

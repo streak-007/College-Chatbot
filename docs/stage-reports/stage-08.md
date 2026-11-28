@@ -45,6 +45,7 @@ See `docs/rules-checklist.md` (R-03, R-06, R-11 PASS).
 
 ## 8. Defects found and fixed
 - `DEF-01` (Stage 7): Fixed DOM detachment race on Admin table Edit button during live search filtering (`data-slug` attribute + regression E2E test).
+- `F8-01` (Stage 8 review): Fixed `test_s8_06_load_smoke_no_5xx_and_429_under_flood` running `asyncio.run` on the main thread after Playwright's sync loop by executing `asyncio.run` in a `ThreadPoolExecutor` with `_AsyncWSGITransport`.
 
 ## 9. Known issues / UNVERIFIED items
 - Live RLS re-verify (`H-3`), `vercel build` (`H-2`), manual screen-reader/real-phone checks, and hybrid `eval_test_gate` (`H-4/H-6`) are `NOT RUN`.
