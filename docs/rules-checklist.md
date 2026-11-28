@@ -24,7 +24,7 @@
 | R-03.7 | PII redaction, HMAC-SHA256 IPs, <= 30d retention | No (Stage 2/4+) | `jcetbot/core/redact.py`, `tests/unit/test_redact.py` | PASS |
 | R-03.8 | PostgREST filters/RPC only, no SQL string building | Yes (`supabase_rest.py`, `test_supabase_rest.py`) | `jcetbot/store/supabase_rest.py` | PASS |
 | R-03.9 | Exact `==` pins + ADR + `docs/dependencies.md` + `pip-audit` | Yes (`check_rules.py`, `verify.py`) | `requirements.txt`, `requirements-dev.txt`, `docs/dependencies.md` | PASS |
-| R-03.10 | Rate limits, budget guards, fail-closed LLM / fail-open Q&A | No (Stage 3/5/6) | — | N-A |
+| R-03.10 | Rate limits, budget guards, fail-closed LLM / fail-open Q&A | Yes (`budget.py`, `ratelimit.py`) | `jcetbot/llm/budget.py`, `tests/unit/test_budget.py` | PASS |
 | R-03.11 | No agent may enable Gemini in production | No | `.env.example`, `jcetbot/config.py` | PASS |
 | R-04.1 | Answer only from approved KB / grounded composer | No (Stage 2/5) | `jcetbot/core/lexical.py`, `tests/unit/test_lexical.py` | PASS |
 | R-04.2 | Provenance + cited facts IDs validated | Yes (`validate_kb.py`, Stage 1+) | `scripts/validate_kb.py`, `tests/unit/test_validate_kb.py` | PASS |

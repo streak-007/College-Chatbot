@@ -8,6 +8,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Added
+- Stage 5 flag-gated Gemini adapter, embeddings, budget guard, and grounding validator:
+  - `google-genai==3.6.1` pinned in `requirements.txt` and `requirements-dev.txt` (`docs/dependencies.md`, ADR `0007-google-genai-sdk.md`, 39.75 MB).
+  - `jcetbot/llm/{base,gemini,prompts,budget}.py` (`NullProvider`, `GeminiAdapter` with <=8s timeout, <=2 retries, fallback chain, `CircuitBreaker`, `BudgetGuard` failing closed, Appendix D prompts).
+  - `jcetbot/core/{grounding,semantic}.py` (`validate_composer_output`, `semantic_search`, `combine_scores`).
+  - `scripts/list_gemini_models.py`, `scripts/embed_faqs.py`, `docs/llm.md`, Appendix C env vars in `jcetbot/config.py` and `.env.example`.
+  - Offline tests (`S5-01`..`S5-10`) and live stubs (`S5-11`, `S5-12` marked `@pytest.mark.live`); all `GEMINI_*` flags remain `false`.
 - Stage 4 Supabase integration (`httpx` REST client, repositories, cron, and offline contract tests):
   - `httpx==0.29.0` pinned in `requirements.txt` and `requirements-dev.txt` (`docs/dependencies.md`).
   - `jcetbot/store/supabase_rest.py`, `jcetbot/store/faq_repo.py` (TTL cache + snapshot fallback), `jcetbot/store/logs_repo.py` (redacted logs + feedback + retention purge), `jcetbot/store/counters.py` (fail-closed RPC).
