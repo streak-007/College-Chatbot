@@ -2,7 +2,9 @@
 
 from __future__ import annotations
 
+import argparse
 import re
+import shutil
 import subprocess
 import sys
 from pathlib import Path
@@ -82,9 +84,43 @@ def scan_repo(root: Path | None = None) -> list[str]:
     return all_findings
 
 
-def main() -> int:
+def scan_history(root: Path | None = None) -> list[str]:
+    """Scan full git commit history patches for accidental secrets."""
+    repo_root = root or Path(".")
+    git_exe = shutil.which("git") or "git"
+    try:
+        res = subprocess.run(  # noqa: S603
+            [git_exe, "log", "-p", "--all", "--no-color"],
+            cwd=repo_root,
+            capture_output=True,
+            text=False,
+            check=True,
+        )
+    except (subprocess.SubprocessError, OSError):
+        return []
+    text = res.stdout.decode("utf-8", errors="replace")
+    findings: list[str] = []
+    cur_file = "<git-history>"
+    for line in text.splitlines():
+        if line.startswith("+++ b/"):
+            cur_file = line[6:].strip()
+            continue
+        if line.startswith("+") and not line.startswith("+++"):
+            findings.extend(scan_text(line[1:], cur_file))
+    return findings
+
+
+def main(argv: list[str] | None = None) -> int:
     """CLI entrypoint for secret scanning."""
+    parser = argparse.ArgumentParser(
+        description="Scan repo (and optionally git history) for secrets."
+    )
+    parser.add_argument("--history", action="store_true", help="Also scan full git commit history")
+    args = parser.parse_args(argv)
+
     findings = scan_repo()
+    if args.history:
+        findings.extend(scan_history())
     if findings:
         for item in findings:
             print(f"SECRET FINDING: {item}", file=sys.stderr)

@@ -104,6 +104,7 @@ def main(argv: list[str] | None = None) -> int:
         "--check", action="store_true", help="Fail if completed stage reqs lack tests"
     )
     parser.add_argument("--stage", type=int, default=0, help="Stage number for --check")
+    parser.add_argument("--all", action="store_true", help="Check all FR/NFR requirements")
     parser.add_argument("--write", action="store_true", help="Write docs/traceability.md")
     args = parser.parse_args(argv)
 
@@ -113,11 +114,13 @@ def main(argv: list[str] | None = None) -> int:
             render_traceability_md(mapping), encoding="utf-8", newline="\n"
         )
     if args.check:
-        missing = check_coverage_for_stage(args.stage, mapping)
+        target_stage = 99 if args.all else args.stage
+        missing = check_coverage_for_stage(target_stage, mapping)
         if missing:
             print(f"TRACEABILITY ERROR: missing tests for {missing}", file=sys.stderr)
             return 1
-        print(f"trace_matrix: PASS (stage {args.stage})")
+        label = "all" if args.all else f"stage {args.stage}"
+        print(f"trace_matrix: PASS ({label})")
     return 0
 
 
