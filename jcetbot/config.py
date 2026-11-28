@@ -1,0 +1,122 @@
+"""Application configuration loaded exclusively from environment variables."""
+
+from __future__ import annotations
+
+import os
+from dataclasses import dataclass, field
+
+
+class ConfigError(ValueError):
+    """Raised when environment configuration is invalid or incomplete."""
+
+
+_TRUE_VALUES = frozenset({"1", "true", "yes", "on"})
+_FALSE_VALUES = frozenset({"0", "false", "no", "off"})
+
+
+def _parse_bool(name: str, raw: str | None, default: bool) -> bool:
+    if raw is None or raw.strip() == "":
+        return default
+    normalized = raw.strip().lower()
+    if normalized in _TRUE_VALUES:
+        return True
+    if normalized in _FALSE_VALUES:
+        return False
+    raise ConfigError(f"Invalid boolean for {name}: {raw!r}")
+
+
+def _parse_int(name: str, raw: str | None, default: int, *, min_value: int = 0) -> int:
+    if raw is None or raw.strip() == "":
+        return default
+    try:
+        value = int(raw.strip())
+    except ValueError as exc:
+        raise ConfigError(f"Invalid integer for {name}: {raw!r}") from exc
+    if value < min_value:
+        raise ConfigError(f"{name} must be >= {min_value}, got {value}")
+    return value
+
+
+def _resolve_version() -> str:
+    sha = os.environ.get("VERCEL_GIT_COMMIT_SHA", "").strip()
+    if sha:
+        return sha[:7]
+    explicit = os.environ.get("APP_VERSION", "").strip()
+    return explicit or "dev"
+
+
+@dataclass(frozen=True)
+class Settings:
+    """Typed, immutable application settings."""
+
+    app_env: str = "local"
+    log_level: str = "INFO"
+    version: str = "dev"
+    supabase_url: str = ""
+    supabase_publishable_key: str = ""
+    supabase_secret_key: str = field(default="", repr=False)
+    gemini_api_key: str = field(default="", repr=False)
+    gemini_embeddings_enabled: bool = False
+    gemini_generation_enabled: bool = False
+    gemini_embed_model: str = ""
+    gemini_gen_model: str = ""
+    gemini_daily_budget: int = 150
+    ip_hash_salt: str = field(default="", repr=False)
+    cron_secret: str = field(default="", repr=False)
+
+    def secret_values(self) -> tuple[str, ...]:
+        """Return non-empty secret values for redaction checks."""
+        candidates = (
+            self.supabase_secret_key,
+            self.gemini_api_key,
+            self.ip_hash_salt,
+            self.cron_secret,
+        )
+        return tuple(v for v in candidates if v)
+
+
+def load_settings() -> Settings:
+    """Read and validate settings from environment variables."""
+    app_env = os.environ.get("APP_ENV", "local").strip() or "local"
+    log_level = (os.environ.get("LOG_LEVEL", "INFO").strip() or "INFO").upper()
+    if log_level not in {"DEBUG", "INFO", "WARNING", "ERROR", "CRITICAL"}:
+        raise ConfigError(f"Invalid LOG_LEVEL: {log_level!r}")
+
+    gemini_api_key = os.environ.get("GEMINI_API_KEY", "").strip()
+    gemini_embeddings_enabled = _parse_bool(
+        "GEMINI_EMBEDDINGS_ENABLED", os.environ.get("GEMINI_EMBEDDINGS_ENABLED"), False
+    )
+    gemini_generation_enabled = _parse_bool(
+        "GEMINI_GENERATION_ENABLED", os.environ.get("GEMINI_GENERATION_ENABLED"), False
+    )
+    gemini_embed_model = os.environ.get("GEMINI_EMBED_MODEL", "").strip()
+    gemini_gen_model = os.environ.get("GEMINI_GEN_MODEL", "").strip()
+    gemini_daily_budget = _parse_int(
+        "GEMINI_DAILY_BUDGET", os.environ.get("GEMINI_DAILY_BUDGET"), 150, min_value=0
+    )
+
+    if gemini_embeddings_enabled and (not gemini_api_key or not gemini_embed_model):
+        raise ConfigError(
+            "GEMINI_EMBEDDINGS_ENABLED=true requires both GEMINI_API_KEY and GEMINI_EMBED_MODEL"
+        )
+    if gemini_generation_enabled and (not gemini_api_key or not gemini_gen_model):
+        raise ConfigError(
+            "GEMINI_GENERATION_ENABLED=true requires both GEMINI_API_KEY and GEMINI_GEN_MODEL"
+        )
+
+    return Settings(
+        app_env=app_env,
+        log_level=log_level,
+        version=_resolve_version(),
+        supabase_url=os.environ.get("SUPABASE_URL", "").strip(),
+        supabase_publishable_key=os.environ.get("SUPABASE_PUBLISHABLE_KEY", "").strip(),
+        supabase_secret_key=os.environ.get("SUPABASE_SECRET_KEY", "").strip(),
+        gemini_api_key=gemini_api_key,
+        gemini_embeddings_enabled=gemini_embeddings_enabled,
+        gemini_generation_enabled=gemini_generation_enabled,
+        gemini_embed_model=gemini_embed_model,
+        gemini_gen_model=gemini_gen_model,
+        gemini_daily_budget=gemini_daily_budget,
+        ip_hash_salt=os.environ.get("IP_HASH_SALT", "").strip(),
+        cron_secret=os.environ.get("CRON_SECRET", "").strip(),
+    )
