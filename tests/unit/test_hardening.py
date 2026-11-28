@@ -228,6 +228,7 @@ class _AsyncWSGITransport(httpx.AsyncBaseTransport):
         return httpx.Response(status_code=status, headers=headers, content=body)
 
 
+@pytest.mark.slow
 @pytest.mark.req("NFR-01")
 def test_s8_06_load_smoke_no_5xx_and_429_under_flood() -> None:
     """S8-06: Async load smoke finishes with 0 5xx and triggers 429 under flood."""
